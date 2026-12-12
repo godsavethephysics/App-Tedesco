@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Deutsch A2">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Deutsch A1 → A2 · Percorso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f2ea; --card:#fffdf8; --ink:#1c1b19; --mute:#6f6a60; --line:#e3dccd;
+  --red:#c8202f; --gold:#e3a614; --ok:#1f8a4c; --okbg:#e3f4ea; --no:#c8202f; --nobg:#fbe5e5;
+  --der:#2d63c8; --die:#c8202f; --das:#1f8a4c; --shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#151413; --card:#1f1e1c; --ink:#f2eee6; --mute:#a39d92; --line:#34312c;
+  --okbg:#183326; --nobg:#3a1c1e; --shadow:0 1px 2px rgba(0,0,0,.3);
+  --der:#5b8ef0; --das:#3fbf74; --die:#ef5361; --red:#ef5361; --ok:#3fbf74; --no:#ef5361;
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.45}
+.wrap{max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.flag{flex:none;width:6px;height:34px;border-radius:3px;background:linear-gradient(#1c1b19 0 33%,var(--red) 33% 66%,var(--gold) 66%)}
+@media (prefers-color-scheme:dark){.flag{background:linear-gradient(#000 0 33%,var(--red) 33% 66%,var(--gold) 66%)}}
+h1{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:1.5rem;margin:0;letter-spacing:-.01em}
+h1 small{display:block;font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:.8rem;color:var(--mute);letter-spacing:0}
+h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);margin:22px 0 8px;font-weight:600}
+.back{flex:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.35rem}
+.stat span{font-size:.75rem;color:var(--mute)}
+.stat b small{font-family:Inter,system-ui,sans-serif;font-size:.78rem;font-weight:500;color:var(--mute)}
+.hint2{font-size:.85rem;color:var(--mute);margin:8px 0}
+.exam{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.88rem}
+.exam input{font:inherit;font-size:.88rem;border:1px solid var(--line);border-radius:8px;padding:4px 6px;background:var(--bg);color:var(--ink)}
+.exam b{font-family:Fraunces,Georgia,serif;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:left;cursor:pointer;font:inherit;color:inherit;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center}
+.mode:active{transform:scale(.98)}
+.mode .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:.8rem;color:#fff}
+.mode b{display:block;font-size:.95rem;line-height:1.2}
+.mode span{font-size:.76rem;color:var(--mute);line-height:1.25;display:block;margin-top:2px}
+.mode.wide{grid-column:1/-1}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin:8px 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips.wrapc{flex-wrap:wrap;overflow:visible}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 16px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mute)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 16px;box-shadow:var(--shadow)}
+.q .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:600}
+.q .prompt{font-family:Fraunces,Georgia,serif;font-size:1.6rem;font-weight:600;margin:6px 0 4px;line-height:1.25;overflow-wrap:anywhere}
+.q .prompt.sm{font-size:1.2rem}
+.q .sub{color:var(--mute);font-size:.95rem}
+.passage{background:var(--bg);border-radius:12px;padding:12px 14px;margin:8px 0 14px;font-size:.98rem;line-height:1.55}
+.passage b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:4px}
+.say{border:none;background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px;font:inherit;font-size:.82rem;cursor:pointer;margin-top:8px}
+.say.big{display:block;width:100%;padding:14px;font-size:1rem;font-weight:600;border:1.5px solid var(--line);border-radius:14px;margin:8px 0 12px}
+.opts{display:grid;gap:8px;margin-top:16px}
+.opt{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:13px 14px;font:inherit;font-size:1.02rem;text-align:left;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.art{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.art .opt{text-align:center;font-weight:700;font-size:1.15rem;color:#fff;border:none;padding:16px 0}
+.art .der{background:var(--der)}.art .die{background:var(--die)}.art .das{background:var(--das)}
+.art .opt.dim{opacity:.3}
+.art .opt.ok,.art .opt.no{outline:3px solid var(--ink);outline-offset:2px}
+input.ans,textarea.ans{width:100%;margin-top:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:13px 14px;font:inherit;font-size:1.1rem}
+textarea.ans{min-height:150px;font-size:1rem;resize:vertical}
+.ans:focus{outline:none;border-color:var(--gold)}
+input.ans.ok{border-color:var(--ok);background:var(--okbg)}
+input.ans.no{border-color:var(--no);background:var(--nobg)}
+.uml{display:flex;gap:6px;margin-top:8px}
+.uml button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 0;font:inherit;font-size:1rem;cursor:pointer}
+.built{min-height:58px;border:1.5px dashed var(--line);border-radius:14px;padding:8px;margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.built.ok{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.built.no{border-style:solid;border-color:var(--no);background:var(--nobg)}
+.built .ph{color:var(--mute);font-size:.88rem;padding:0 6px}
+.tokens{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tok{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;font:inherit;font-size:1rem;cursor:pointer}
+.tok.used{opacity:.25}
+.tok.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.fb b.h{display:block;margin-bottom:2px}
+.actions{display:flex;gap:8px;margin-top:14px}
+.btn{flex:1;border:none;border-radius:14px;padding:14px;font:inherit;font-weight:600;font-size:1rem;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.red{background:var(--red);color:#fff}
+.btn.green{background:var(--ok);color:#fff}
+.flash{perspective:1000px;margin-top:4px}
+.flash .inner{position:relative;min-height:260px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.flash.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.face .w{font-family:Fraunces,Georgia,serif;font-size:2rem;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.face .hint{position:absolute;bottom:14px;font-size:.75rem;color:var(--mute)}
+.face .pl{color:var(--mute);margin-top:8px;font-size:.95rem}
+.g-der{color:var(--der)}.g-die{color:var(--die)}.g-das{color:var(--das)}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin:8px 0}
+.seg button{flex:1;border:none;background:none;color:var(--ink);font:inherit;font-size:.85rem;padding:8px 4px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.summary{text-align:center}
+.summary .big{font-family:Fraunces,Georgia,serif;font-size:3.2rem;font-weight:800}
+.errs{text-align:left;margin-top:14px}
+.errs div{padding:10px 4px;border-top:1px solid var(--line);font-size:.92rem}
+.errs div span{color:var(--mute)}
+.note{font-size:.82rem;color:var(--mute);margin-top:22px;text-align:center}
+.empty{text-align:center;padding:40px 10px;color:var(--mute)}
+.reset{background:none;border:none;color:var(--mute);text-decoration:underline;font:inherit;font-size:.8rem;cursor:pointer}
+.model{display:none;margin-top:14px;background:var(--okbg);border-radius:12px;padding:12px 14px;font-size:.98rem;line-height:1.55}
+.model.show{display:block}
+ul.pts{margin:8px 0 0;padding-left:20px;font-size:.95rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;padding:0 14px}
+summary{cursor:pointer;padding:13px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mute);font-weight:400}
+details[open] summary::after{content:"–"}
+details .in{padding-bottom:14px;font-size:.92rem}
+details p{margin:6px 0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0}
+th,td{border:1px solid var(--line);padding:5px 7px;text-align:left}
+th{background:var(--bg);font-weight:600}
+.wc{font-size:.8rem;color:var(--mute);margin-top:6px;text-align:right}
+.tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:600}
+h2{font-family:Fraunces,Georgia,serif;font-size:1.3rem;margin:4px 0 8px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.hero .big{font-family:Fraunces,Georgia,serif;font-size:3rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.lv{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.lv span{font-size:.75rem;color:var(--mute);display:block}.lv b{font-family:Fraunces,Georgia,serif;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.mini{height:4px;background:var(--line);border-radius:2px;margin-top:5px;overflow:hidden}.mini i{display:block;height:100%;background:var(--ok)}
+.mini.thick{height:8px;border-radius:4px;margin-top:8px}.mini.thick i{background:var(--gold)}
+.urow{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 6px;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.urow .num{flex:none;width:28px;height:28px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:.78rem;font-weight:700}
+.urow .num.cur{background:var(--gold);color:#1c1b19}
+.urow .nm{flex:1;min-width:0}.urow .nm b{display:block;font-size:.92rem;font-weight:600}.urow .nm small{color:var(--mute);font-size:.78rem}
+.urow .pc{flex:none;font-variant-numeric:tabular-nums;font-weight:600;font-size:.88rem;min-width:54px;text-align:right}
+#plc{margin-top:4px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:.93rem}.rule p{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p style="color:#888">Caricamento…</p></div>
+<script>
+(function(){
+"use strict";
+var VOC = [
+["Famiglia","die Mutter","la madre","die Mütter"],["Famiglia","der Vater","il padre","die Väter"],["Famiglia","die Eltern","i genitori",""],["Famiglia","der Bruder","il fratello","die Brüder"],["Famiglia","die Schwester","la sorella","die Schwestern"],["Famiglia","der Sohn","il figlio","die Söhne"],["Famiglia","die Tochter","la figlia","die Töchter"],["Famiglia","die Oma","la nonna","die Omas"],["Famiglia","der Opa","il nonno","die Opas"],["Famiglia","das Kind","il bambino","die Kinder"],["Famiglia","der Mann","l'uomo / il marito","die Männer"],["Famiglia","die Frau","la donna / la moglie","die Frauen"],["Famiglia","der Freund","l'amico / il ragazzo","die Freunde"],["Famiglia","die Freundin","l'amica / la ragazza","die Freundinnen"],["Famiglia","der Onkel","lo zio","die Onkel"],["Famiglia","die Tante","la zia","die Tanten"],["Famiglia","der Nachbar","il vicino di casa","die Nachbarn"],["Famiglia","verheiratet","sposato",""],["Famiglia","ledig","celibe / nubile",""],
+["Casa","das Haus","la casa","die Häuser"],["Casa","die Wohnung","l'appartamento","die Wohnungen"],["Casa","das Zimmer","la stanza","die Zimmer"],["Casa","die Küche","la cucina","die Küchen"],["Casa","das Bad","il bagno","die Bäder"],["Casa","das Schlafzimmer","la camera da letto","die Schlafzimmer"],["Casa","der Tisch","il tavolo","die Tische"],["Casa","der Stuhl","la sedia","die Stühle"],["Casa","das Bett","il letto","die Betten"],["Casa","das Fenster","la finestra","die Fenster"],["Casa","die Tür","la porta","die Türen"],["Casa","der Schrank","l'armadio","die Schränke"],["Casa","der Schlüssel","la chiave","die Schlüssel"],["Casa","die Lampe","la lampada","die Lampen"],["Casa","der Garten","il giardino","die Gärten"],["Casa","der Kühlschrank","il frigorifero","die Kühlschränke"],["Casa","die Miete","l'affitto","die Mieten"],["Casa","der Vermieter","il padrone di casa","die Vermieter"],["Casa","die Heizung","il riscaldamento","die Heizungen"],["Casa","der Stock","il piano (di un edificio)","die Stockwerke"],["Casa","der Aufzug","l'ascensore","die Aufzüge"],
+["Cibo","das Brot","il pane","die Brote"],["Cibo","die Milch","il latte",""],["Cibo","der Kaffee","il caffè",""],["Cibo","der Tee","il tè",""],["Cibo","das Wasser","l'acqua",""],["Cibo","das Bier","la birra","die Biere"],["Cibo","der Wein","il vino","die Weine"],["Cibo","der Apfel","la mela","die Äpfel"],["Cibo","die Kartoffel","la patata","die Kartoffeln"],["Cibo","das Fleisch","la carne",""],["Cibo","der Fisch","il pesce","die Fische"],["Cibo","der Käse","il formaggio",""],["Cibo","das Ei","l'uovo","die Eier"],["Cibo","der Zucker","lo zucchero",""],["Cibo","das Frühstück","la colazione",""],["Cibo","das Mittagessen","il pranzo",""],["Cibo","das Abendessen","la cena",""],["Cibo","die Rechnung","il conto","die Rechnungen"],["Cibo","der Kuchen","la torta","die Kuchen"],["Cibo","die Suppe","la zuppa","die Suppen"],["Cibo","das Gemüse","la verdura",""],["Cibo","das Obst","la frutta",""],["Cibo","die Speisekarte","il menù","die Speisekarten"],["Cibo","das Trinkgeld","la mancia",""],["Cibo","lecker","buono (di sapore)",""],
+["Tempo","der Montag","lunedì",""],["Tempo","der Dienstag","martedì",""],["Tempo","der Mittwoch","mercoledì",""],["Tempo","der Donnerstag","giovedì",""],["Tempo","der Freitag","venerdì",""],["Tempo","der Samstag","sabato",""],["Tempo","der Sonntag","domenica",""],["Tempo","der Tag","il giorno","die Tage"],["Tempo","die Woche","la settimana","die Wochen"],["Tempo","der Monat","il mese","die Monate"],["Tempo","das Jahr","l'anno","die Jahre"],["Tempo","die Stunde","l'ora (60 minuti)","die Stunden"],["Tempo","die Uhr","l'orologio","die Uhren"],["Tempo","heute","oggi",""],["Tempo","morgen","domani",""],["Tempo","gestern","ieri",""],["Tempo","der Morgen","la mattina",""],["Tempo","der Abend","la sera","die Abende"],["Tempo","die Nacht","la notte","die Nächte"],["Tempo","das Wochenende","il fine settimana","die Wochenenden"],["Tempo","immer","sempre",""],["Tempo","manchmal","a volte",""],["Tempo","oft","spesso",""],["Tempo","nie","mai",""],["Tempo","der Termin","l'appuntamento","die Termine"],["Tempo","pünktlich","puntuale",""],
+["Città","die Stadt","la città","die Städte"],["Città","der Bahnhof","la stazione","die Bahnhöfe"],["Città","der Zug","il treno","die Züge"],["Città","der Bus","l'autobus","die Busse"],["Città","das Auto","la macchina","die Autos"],["Città","das Fahrrad","la bicicletta","die Fahrräder"],["Città","die Straße","la strada","die Straßen"],["Città","der Platz","la piazza / il posto","die Plätze"],["Città","die Kirche","la chiesa","die Kirchen"],["Città","das Geschäft","il negozio","die Geschäfte"],["Città","die Apotheke","la farmacia","die Apotheken"],["Città","das Krankenhaus","l'ospedale","die Krankenhäuser"],["Città","die Bank","la banca","die Banken"],["Città","der Flughafen","l'aeroporto","die Flughäfen"],["Città","links","a sinistra",""],["Città","rechts","a destra",""],["Città","geradeaus","dritto",""],["Città","die Haltestelle","la fermata","die Haltestellen"],["Città","die Ampel","il semaforo","die Ampeln"],["Città","die Ecke","l'angolo","die Ecken"],["Città","die Brücke","il ponte","die Brücken"],
+["Viaggi","die Reise","il viaggio","die Reisen"],["Viaggi","der Urlaub","le ferie / la vacanza","die Urlaube"],["Viaggi","das Hotel","l'albergo","die Hotels"],["Viaggi","der Koffer","la valigia","die Koffer"],["Viaggi","der Pass","il passaporto","die Pässe"],["Viaggi","der Ausweis","il documento d'identità","die Ausweise"],["Viaggi","das Gepäck","il bagaglio",""],["Viaggi","die Ankunft","l'arrivo",""],["Viaggi","die Abfahrt","la partenza",""],["Viaggi","das Gleis","il binario","die Gleise"],["Viaggi","die Verspätung","il ritardo","die Verspätungen"],["Viaggi","die Fahrkarte","il biglietto (di viaggio)","die Fahrkarten"],["Viaggi","umsteigen","cambiare (treno, bus)",""],["Viaggi","buchen","prenotare",""],["Viaggi","das Einzelzimmer","la camera singola","die Einzelzimmer"],["Viaggi","das Doppelzimmer","la camera doppia","die Doppelzimmer"],["Viaggi","der Stadtplan","la cartina della città","die Stadtpläne"],["Viaggi","die Sehenswürdigkeit","l'attrazione turistica","die Sehenswürdigkeiten"],["Viaggi","abholen","andare a prendere",""],["Viaggi","der Ausflug","la gita","die Ausflüge"],
+["Lavoro e scuola","die Arbeit","il lavoro",""],["Lavoro e scuola","der Beruf","la professione","die Berufe"],["Lavoro e scuola","das Büro","l'ufficio","die Büros"],["Lavoro e scuola","der Lehrer","l'insegnante","die Lehrer"],["Lavoro e scuola","die Schule","la scuola","die Schulen"],["Lavoro e scuola","das Buch","il libro","die Bücher"],["Lavoro e scuola","das Heft","il quaderno","die Hefte"],["Lavoro e scuola","die Prüfung","l'esame","die Prüfungen"],["Lavoro e scuola","die Sprache","la lingua","die Sprachen"],["Lavoro e scuola","der Kurs","il corso","die Kurse"],["Lavoro e scuola","die Hausaufgabe","il compito a casa","die Hausaufgaben"],["Lavoro e scuola","das Handy","il cellulare","die Handys"],["Lavoro e scuola","der Kollege","il collega","die Kollegen"],["Lavoro e scuola","der Chef","il capo","die Chefs"],["Lavoro e scuola","die Pause","la pausa","die Pausen"],["Lavoro e scuola","das Geld","il denaro",""],["Lavoro e scuola","die Stelle","il posto di lavoro","die Stellen"],["Lavoro e scuola","die Firma","la ditta","die Firmen"],["Lavoro e scuola","verdienen","guadagnare",""],["Lavoro e scuola","arbeitslos","disoccupato",""],
+["Corpo e salute","der Kopf","la testa","die Köpfe"],["Corpo e salute","das Auge","l'occhio","die Augen"],["Corpo e salute","die Hand","la mano","die Hände"],["Corpo e salute","der Fuß","il piede","die Füße"],["Corpo e salute","der Bauch","la pancia","die Bäuche"],["Corpo e salute","der Rücken","la schiena",""],["Corpo e salute","das Bein","la gamba","die Beine"],["Corpo e salute","der Zahn","il dente","die Zähne"],["Corpo e salute","der Hals","la gola / il collo","die Hälse"],["Corpo e salute","der Arzt","il medico","die Ärzte"],["Corpo e salute","die Tablette","la pastiglia","die Tabletten"],["Corpo e salute","das Rezept","la ricetta","die Rezepte"],["Corpo e salute","krank","malato",""],["Corpo e salute","gesund","sano",""],["Corpo e salute","die Erkältung","il raffreddore","die Erkältungen"],["Corpo e salute","das Fieber","la febbre",""],["Corpo e salute","die Schmerzen","i dolori",""],["Corpo e salute","wehtun","fare male",""],
+["Vestiti","die Hose","i pantaloni","die Hosen"],["Vestiti","das Hemd","la camicia","die Hemden"],["Vestiti","das Kleid","il vestito (da donna)","die Kleider"],["Vestiti","der Rock","la gonna","die Röcke"],["Vestiti","die Jacke","la giacca","die Jacken"],["Vestiti","der Mantel","il cappotto","die Mäntel"],["Vestiti","der Schuh","la scarpa","die Schuhe"],["Vestiti","der Pullover","il maglione","die Pullover"],["Vestiti","die Tasche","la borsa","die Taschen"],["Vestiti","die Brille","gli occhiali","die Brillen"],["Vestiti","die Größe","la taglia","die Größen"],["Vestiti","anprobieren","provare (un vestito)",""],["Vestiti","tragen","indossare / portare",""],["Vestiti","passen","andare bene (di misura)",""],
+["Spesa e servizi","der Supermarkt","il supermercato","die Supermärkte"],["Spesa e servizi","der Markt","il mercato","die Märkte"],["Spesa e servizi","die Bäckerei","la panetteria","die Bäckereien"],["Spesa e servizi","der Preis","il prezzo","die Preise"],["Spesa e servizi","das Angebot","l'offerta","die Angebote"],["Spesa e servizi","die Kasse","la cassa","die Kassen"],["Spesa e servizi","bezahlen","pagare",""],["Spesa e servizi","bar","in contanti",""],["Spesa e servizi","die Tüte","il sacchetto","die Tüten"],["Spesa e servizi","die Flasche","la bottiglia","die Flaschen"],["Spesa e servizi","die Post","la posta",""],["Spesa e servizi","der Brief","la lettera","die Briefe"],["Spesa e servizi","das Paket","il pacco","die Pakete"],["Spesa e servizi","das Formular","il modulo","die Formulare"],["Spesa e servizi","die Unterschrift","la firma","die Unterschriften"],["Spesa e servizi","geöffnet","aperto",""],["Spesa e servizi","geschlossen","chiuso",""],["Spesa e servizi","kostenlos","gratis",""],["Spesa e servizi","der Eintritt","l'ingresso (prezzo)",""],["Spesa e servizi","die Anmeldung","l'iscrizione","die Anmeldungen"],
+["Tempo libero","die Freizeit","il tempo libero",""],["Tempo libero","das Hobby","l'hobby","die Hobbys"],["Tempo libero","der Film","il film","die Filme"],["Tempo libero","das Kino","il cinema","die Kinos"],["Tempo libero","das Konzert","il concerto","die Konzerte"],["Tempo libero","das Spiel","il gioco / la partita","die Spiele"],["Tempo libero","der Verein","l'associazione / il club","die Vereine"],["Tempo libero","schwimmen","nuotare",""],["Tempo libero","wandern","fare escursioni",""],["Tempo libero","tanzen","ballare",""],["Tempo libero","kochen","cucinare",""],["Tempo libero","reisen","viaggiare",""],["Tempo libero","die Party","la festa","die Partys"],["Tempo libero","das Geschenk","il regalo","die Geschenke"],["Tempo libero","die Einladung","l'invito","die Einladungen"],["Tempo libero","der Geburtstag","il compleanno","die Geburtstage"],["Tempo libero","das Fest","la festa (evento)","die Feste"],
+["Meteo e natura","das Wetter","il tempo (meteo)",""],["Meteo e natura","die Sonne","il sole",""],["Meteo e natura","der Regen","la pioggia",""],["Meteo e natura","der Schnee","la neve",""],["Meteo e natura","der Wind","il vento","die Winde"],["Meteo e natura","die Wolke","la nuvola","die Wolken"],["Meteo e natura","der Berg","la montagna","die Berge"],["Meteo e natura","der See","il lago","die Seen"],["Meteo e natura","das Meer","il mare","die Meere"],["Meteo e natura","der Wald","il bosco","die Wälder"],["Meteo e natura","der Baum","l'albero","die Bäume"],["Meteo e natura","die Blume","il fiore","die Blumen"],["Meteo e natura","der Frühling","la primavera",""],["Meteo e natura","der Sommer","l'estate",""],["Meteo e natura","der Herbst","l'autunno",""],["Meteo e natura","der Winter","l'inverno",""],["Meteo e natura","es regnet","piove",""],["Meteo e natura","es schneit","nevica",""],["Meteo e natura","sonnig","soleggiato",""],["Meteo e natura","bewölkt","nuvoloso",""],
+["Verbi utili","brauchen","avere bisogno di",""],["Verbi utili","suchen","cercare",""],["Verbi utili","fragen","chiedere",""],["Verbi utili","antworten","rispondere",""],["Verbi utili","erzählen","raccontare",""],["Verbi utili","erklären","spiegare",""],["Verbi utili","verstehen","capire",""],["Verbi utili","vergessen","dimenticare",""],["Verbi utili","beginnen","cominciare",""],["Verbi utili","aufhören","smettere",""],["Verbi utili","öffnen","aprire",""],["Verbi utili","schließen","chiudere",""],["Verbi utili","warten","aspettare",""],["Verbi utili","bringen","portare",""],["Verbi utili","bekommen","ricevere",""],["Verbi utili","glauben","credere",""],["Verbi utili","hoffen","sperare",""],["Verbi utili","denken","pensare",""],["Verbi utili","sich freuen","essere contento",""],["Verbi utili","sich treffen","incontrarsi",""],["Verbi utili","einladen","invitare",""],["Verbi utili","umziehen","traslocare",""],["Verbi utili","mieten","prendere in affitto",""],["Verbi utili","reparieren","riparare",""],["Verbi utili","empfehlen","consigliare",""],["Verbi utili","besuchen","visitare / andare a trovare",""],
+["Aggettivi","groß","grande / alto",""],["Aggettivi","klein","piccolo",""],["Aggettivi","alt","vecchio",""],["Aggettivi","jung","giovane",""],["Aggettivi","neu","nuovo",""],["Aggettivi","schön","bello",""],["Aggettivi","gut","buono / bene",""],["Aggettivi","schlecht","cattivo / male",""],["Aggettivi","teuer","caro",""],["Aggettivi","billig","economico",""],["Aggettivi","warm","caldo",""],["Aggettivi","kalt","freddo",""],["Aggettivi","schnell","veloce",""],["Aggettivi","langsam","lento",""],["Aggettivi","müde","stanco",""],["Aggettivi","glücklich","felice",""],["Aggettivi","früh","presto (di buon'ora)",""],["Aggettivi","spät","tardi",""],["Aggettivi","leicht","facile / leggero",""],["Aggettivi","schwer","difficile / pesante",""],["Aggettivi","wichtig","importante",""],["Aggettivi","langweilig","noioso",""],["Aggettivi","freundlich","gentile",""],["Aggettivi","ruhig","tranquillo",""],["Aggettivi","laut","rumoroso",""],["Aggettivi","sauber","pulito",""],["Aggettivi","schmutzig","sporco",""],
+["Paroline","aber","ma",""],["Paroline","oder","oppure",""],["Paroline","weil","perché (subordinata)",""],["Paroline","deshalb","perciò",""],["Paroline","dann","poi",""],["Paroline","zuerst","per prima cosa",""],["Paroline","danach","dopo (di ciò)",""],["Paroline","vielleicht","forse",""],["Paroline","leider","purtroppo",""],["Paroline","natürlich","naturalmente",""],["Paroline","schon","già",""],["Paroline","noch","ancora",""],["Paroline","nur","solo / soltanto",""],["Paroline","auch","anche",""],["Paroline","zusammen","insieme",""],["Paroline","allein","da solo",""],["Paroline","ungefähr","circa",""],["Paroline","sofort","subito",""],["Paroline","bald","presto (fra poco)",""],["Paroline","fast","quasi",""],["Paroline","genug","abbastanza",""],["Paroline","wirklich","davvero",""],["Paroline","gleich","subito / uguale",""],
+["Espressioni","Guten Morgen!","Buongiorno! (mattina)",""],["Espressioni","Wie geht's?","Come va?",""],["Espressioni","Danke schön!","Grazie mille!",""],["Espressioni","Entschuldigung!","Scusi!",""],["Espressioni","Ich verstehe nicht.","Non capisco.",""],["Espressioni","Wie viel kostet das?","Quanto costa?",""],["Espressioni","Ich hätte gern …","Vorrei …",""],["Espressioni","Bis bald!","A presto!",""],["Espressioni","Keine Ahnung.","Non ne ho idea.",""],["Espressioni","Wie heißt du?","Come ti chiami?",""],["Espressioni","Woher kommst du?","Da dove vieni?",""],["Espressioni","Noch einmal, bitte.","Ancora una volta, per favore.",""],["Espressioni","Das macht nichts.","Non fa niente.",""],["Espressioni","Gute Reise!","Buon viaggio!",""],["Espressioni","Gute Besserung!","Buona guarigione!",""],["Espressioni","Herzlichen Glückwunsch!","Auguri! / Congratulazioni!",""],["Espressioni","Das tut mir leid.","Mi dispiace.",""],["Espressioni","Einverstanden.","D'accordo.",""],["Espressioni","Viel Spaß!","Buon divertimento!",""],["Espressioni","Können Sie langsamer sprechen?","Può parlare più lentamente?",""],
+["Tecnologia e media","der Computer","il computer","die Computer"],["Tecnologia e media","das Internet","internet",""],["Tecnologia e media","die Nachricht","il messaggio / la notizia","die Nachrichten"],["Tecnologia e media","die E-Mail","l'e-mail","die E-Mails"],["Tecnologia e media","das Passwort","la password","die Passwörter"],["Tecnologia e media","der Bildschirm","lo schermo","die Bildschirme"],["Tecnologia e media","die Zeitung","il giornale","die Zeitungen"],["Tecnologia e media","das Fernsehen","la televisione",""],["Tecnologia e media","das Foto","la foto","die Fotos"],["Tecnologia e media","die Sendung","la trasmissione","die Sendungen"],["Tecnologia e media","das Programm","il programma","die Programme"],["Tecnologia e media","der Akku","la batteria (ricaricabile)","die Akkus"],["Tecnologia e media","anmachen","accendere",""],["Tecnologia e media","ausmachen","spegnere",""],["Tecnologia e media","schicken","mandare",""],["Tecnologia e media","herunterladen","scaricare",""],["Tecnologia e media","funktionieren","funzionare",""],["Tecnologia e media","kaputt","rotto",""],
+["Sentimenti e opinioni","die Angst","la paura","die Ängste"],["Sentimenti e opinioni","die Freude","la gioia",""],["Sentimenti e opinioni","der Spaß","il divertimento",""],["Sentimenti e opinioni","das Glück","la fortuna / la felicità",""],["Sentimenti e opinioni","das Problem","il problema","die Probleme"],["Sentimenti e opinioni","die Idee","l'idea","die Ideen"],["Sentimenti e opinioni","die Meinung","l'opinione","die Meinungen"],["Sentimenti e opinioni","traurig","triste",""],["Sentimenti e opinioni","froh","contento",""],["Sentimenti e opinioni","nervös","nervoso",""],["Sentimenti e opinioni","zufrieden","soddisfatto",""],["Sentimenti e opinioni","sauer","arrabbiato",""],["Sentimenti e opinioni","nett","simpatico / gentile",""],["Sentimenti e opinioni","lustig","divertente",""],["Sentimenti e opinioni","toll","fantastico",""],["Sentimenti e opinioni","schrecklich","terribile",""],["Sentimenti e opinioni","einfach","semplice",""],["Sentimenti e opinioni","schwierig","difficile",""],["Sentimenti e opinioni","richtig","giusto",""],["Sentimenti e opinioni","falsch","sbagliato",""],["Sentimenti e opinioni","sicher","sicuro",""],["Sentimenti e opinioni","möglich","possibile",""],["Sentimenti e opinioni","fertig","pronto / finito",""],["Sentimenti e opinioni","besetzt","occupato",""],["Sentimenti e opinioni","frei","libero",""],
+["Uffici e documenti","das Amt","l'ufficio pubblico","die Ämter"],["Uffici e documenti","der Antrag","la domanda (richiesta)","die Anträge"],["Uffici e documenti","die Bewerbung","la candidatura","die Bewerbungen"],["Uffici e documenti","der Lebenslauf","il curriculum","die Lebensläufe"],["Uffici e documenti","der Vertrag","il contratto","die Verträge"],["Uffici e documenti","die Versicherung","l'assicurazione","die Versicherungen"],["Uffici e documenti","das Konto","il conto in banca","die Konten"],["Uffici e documenti","die Überweisung","il bonifico","die Überweisungen"],["Uffici e documenti","die Gebühr","la tariffa / la tassa","die Gebühren"],["Uffici e documenti","der Führerschein","la patente","die Führerscheine"],["Uffici e documenti","das Geburtsdatum","la data di nascita",""],["Uffici e documenti","der Familienname","il cognome","die Familiennamen"],["Uffici e documenti","der Vorname","il nome (di battesimo)","die Vornamen"],["Uffici e documenti","die Staatsangehörigkeit","la cittadinanza",""],["Uffici e documenti","ausfüllen","compilare",""],["Uffici e documenti","unterschreiben","firmare",""],["Uffici e documenti","anmelden","iscrivere / registrare",""],["Uffici e documenti","kündigen","disdire / licenziarsi",""],["Uffici e documenti","die Öffnungszeiten","gli orari di apertura",""],["Uffici e documenti","der Kunde","il cliente","die Kunden"],["Uffici e documenti","die Auskunft","l'informazione","die Auskünfte"],
+["Animali e luoghi","der Hund","il cane","die Hunde"],["Animali e luoghi","die Katze","il gatto","die Katzen"],["Animali e luoghi","das Pferd","il cavallo","die Pferde"],["Animali e luoghi","der Vogel","l'uccello","die Vögel"],["Animali e luoghi","das Tier","l'animale","die Tiere"],["Animali e luoghi","das Dorf","il paesino","die Dörfer"],["Animali e luoghi","das Land","il paese / la campagna","die Länder"],["Animali e luoghi","die Insel","l'isola","die Inseln"],["Animali e luoghi","der Fluss","il fiume","die Flüsse"],["Animali e luoghi","der Strand","la spiaggia","die Strände"],
+["Routine","duschen","fare la doccia",""],["Routine","frühstücken","fare colazione",""],["Routine","putzen","pulire",""],["Routine","aufräumen","mettere in ordine",""],["Routine","die Wäsche","il bucato",""],["Routine","der Müll","la spazzatura",""],["Routine","das Geschirr","le stoviglie",""],["Routine","der Haushalt","le faccende di casa",""],["Routine","sich anziehen","vestirsi",""],["Routine","sich ausruhen","riposarsi",""],["Routine","sich beeilen","sbrigarsi",""],["Routine","das Handtuch","l'asciugamano","die Handtücher"],["Routine","die Seife","il sapone","die Seifen"],["Routine","die Zahnbürste","lo spazzolino","die Zahnbürsten"],
+["Espressioni","Was bedeutet das?","Che cosa significa?",""],["Espressioni","Wie schreibt man das?","Come si scrive?",""],["Espressioni","Ich hätte eine Frage.","Avrei una domanda.",""],["Espressioni","Das stimmt.","È vero. / Esatto.",""],["Espressioni","Das ist mir egal.","Per me è uguale.",""],["Espressioni","Es kommt darauf an.","Dipende.",""],["Espressioni","Keine Sorge!","Non preoccuparti!",""],["Espressioni","Alles klar.","Tutto chiaro.",""]
+].map(function(v,i){var m=v[1].match(/^(der|die|das) /);return {id:i,c:v[0],de:v[1],it:v[2],pl:v[3],g:m?m[1]:null,bare:v[1].replace(/^(der|die|das) /,'')};});
+VOC.forEach(function(v){ if(v.de==="die Eltern"||v.de==="die Schmerzen"||v.de==="die Öffnungszeiten") v.g=null; });
+var CATS=[];VOC.forEach(function(v){if(CATS.indexOf(v.c)<0)CATS.push(v.c);});
+
+/* ================== VERBI ================== */
+var PRON=["ich","du","er/sie/es","wir","ihr","sie/Sie"];
+var AUX={h:["habe","hast","hat","haben","habt","haben"],s:["bin","bist","ist","sind","seid","sind"]};
+var VERBS=[
+["sein","essere","bin,bist,ist,sind,seid,sind","s:gewesen"],
+["haben","avere","habe,hast,hat,haben,habt,haben","h:gehabt"],
+["werden","diventare","werde,wirst,wird,werden,werdet,werden","s:geworden"],
+["gehen","andare (a piedi)","gehe,gehst,geht,gehen,geht,gehen","s:gegangen"],
+["kommen","venire","komme,kommst,kommt,kommen,kommt,kommen","s:gekommen"],
+["fahren","andare (con un mezzo)","fahre,fährst,fährt,fahren,fahrt,fahren","s:gefahren"],
+["fliegen","volare","fliege,fliegst,fliegt,fliegen,fliegt,fliegen","s:geflogen"],
+["laufen","correre / camminare","laufe,läufst,läuft,laufen,lauft,laufen","s:gelaufen"],
+["bleiben","restare","bleibe,bleibst,bleibt,bleiben,bleibt,bleiben","s:geblieben"],
+["machen","fare","mache,machst,macht,machen,macht,machen","h:gemacht"],
+["spielen","giocare / suonare","spiele,spielst,spielt,spielen,spielt,spielen","h:gespielt"],
+["arbeiten","lavorare","arbeite,arbeitest,arbeitet,arbeiten,arbeitet,arbeiten","h:gearbeitet"],
+["wohnen","abitare","wohne,wohnst,wohnt,wohnen,wohnt,wohnen","h:gewohnt"],
+["lernen","imparare / studiare","lerne,lernst,lernt,lernen,lernt,lernen","h:gelernt"],
+["kaufen","comprare","kaufe,kaufst,kauft,kaufen,kauft,kaufen","h:gekauft"],
+["bezahlen","pagare","bezahle,bezahlst,bezahlt,bezahlen,bezahlt,bezahlen","h:bezahlt"],
+["besuchen","visitare","besuche,besuchst,besucht,besuchen,besucht,besuchen","h:besucht"],
+["studieren","studiare (università)","studiere,studierst,studiert,studieren,studiert,studieren","h:studiert"],
+["finden","trovare","finde,findest,findet,finden,findet,finden","h:gefunden"],
+["sprechen","parlare","spreche,sprichst,spricht,sprechen,sprecht,sprechen","h:gesprochen"],
+["essen","mangiare","esse,isst,isst,essen,esst,essen","h:gegessen"],
+["trinken","bere","trinke,trinkst,trinkt,trinken,trinkt,trinken","h:getrunken"],
+["lesen","leggere","lese,liest,liest,lesen,lest,lesen","h:gelesen"],
+["sehen","vedere","sehe,siehst,sieht,sehen,seht,sehen","h:gesehen"],
+["schlafen","dormire","schlafe,schläfst,schläft,schlafen,schlaft,schlafen","h:geschlafen"],
+["nehmen","prendere","nehme,nimmst,nimmt,nehmen,nehmt,nehmen","h:genommen"],
+["geben","dare","gebe,gibst,gibt,geben,gebt,geben","h:gegeben"],
+["helfen","aiutare","helfe,hilfst,hilft,helfen,helft,helfen","h:geholfen"],
+["treffen","incontrare","treffe,triffst,trifft,treffen,trefft,treffen","h:getroffen"],
+["schreiben","scrivere","schreibe,schreibst,schreibt,schreiben,schreibt,schreiben","h:geschrieben"],
+["bringen","portare","bringe,bringst,bringt,bringen,bringt,bringen","h:gebracht"],
+["denken","pensare","denke,denkst,denkt,denken,denkt,denken","h:gedacht"],
+["beginnen","cominciare","beginne,beginnst,beginnt,beginnen,beginnt,beginnen","h:begonnen"],
+["verstehen","capire","verstehe,verstehst,versteht,verstehen,versteht,verstehen","h:verstanden"],
+["vergessen","dimenticare","vergesse,vergisst,vergisst,vergessen,vergesst,vergessen","h:vergessen"],
+["bekommen","ricevere","bekomme,bekommst,bekommt,bekommen,bekommt,bekommen","h:bekommen"],
+["tragen","portare / indossare","trage,trägst,trägt,tragen,tragt,tragen","h:getragen"],
+["waschen","lavare","wasche,wäschst,wäscht,waschen,wascht,waschen","h:gewaschen"],
+["heißen","chiamarsi","heiße,heißt,heißt,heißen,heißt,heißen","h:geheißen"],
+["wissen","sapere","weiß,weißt,weiß,wissen,wisst,wissen","h:gewusst"],
+["können","potere / sapere fare","kann,kannst,kann,können,könnt,können","h:gekonnt"],
+["müssen","dovere","muss,musst,muss,müssen,müsst,müssen","h:gemusst"],
+["wollen","volere","will,willst,will,wollen,wollt,wollen","h:gewollt"],
+["sollen","dovere (consiglio / incarico)","soll,sollst,soll,sollen,sollt,sollen","h:gesollt"],
+["mögen","piacere / gradire","mag,magst,mag,mögen,mögt,mögen","h:gemocht"],
+["dürfen","avere il permesso","darf,darfst,darf,dürfen,dürft,dürfen","h:gedurft"],
+["aufstehen","alzarsi","stehe auf,stehst auf,steht auf,stehen auf,steht auf,stehen auf","s:aufgestanden"],
+["ankommen","arrivare","komme an,kommst an,kommt an,kommen an,kommt an,kommen an","s:angekommen"],
+["einkaufen","fare la spesa","kaufe ein,kaufst ein,kauft ein,kaufen ein,kauft ein,kaufen ein","h:eingekauft"],
+["anrufen","telefonare","rufe an,rufst an,ruft an,rufen an,ruft an,rufen an","h:angerufen"],
+["einladen","invitare","lade ein,lädst ein,lädt ein,laden ein,ladet ein,laden ein","h:eingeladen"],
+["mitnehmen","portare con sé","nehme mit,nimmst mit,nimmt mit,nehmen mit,nehmt mit,nehmen mit","h:mitgenommen"],
+["umziehen","traslocare","ziehe um,ziehst um,zieht um,ziehen um,zieht um,ziehen um","s:umgezogen"],
+["fernsehen","guardare la TV","sehe fern,siehst fern,sieht fern,sehen fern,seht fern,sehen fern","h:ferngesehen"]
+].map(function(v){return {inf:v[0],it:v[1],pr:v[2].split(","),aux:v[3].charAt(0),part:v[3].slice(2)};});
+var PTEND=["e","est","e","en","et","en"];
+var PT={sein:["war","warst","war","waren","wart","waren"]};
+[["haben","hatt"],["werden","wurd"],["können","konnt"],["müssen","musst"],["wollen","wollt"],["sollen","sollt"],["dürfen","durft"],["mögen","mocht"],["wissen","wusst"]].forEach(function(p){PT[p[0]]=PTEND.map(function(e){return p[1]+e;});});
+var PTV=VERBS.filter(function(v){return PT[v.inf];});
+
+/* ================== GRAMMATICA ================== */
+var GR=[
+["Akkusativ","Ich habe ___ Bruder.",["einen","ein","einem"],"haben regge l'accusativo; der Bruder (m.) → einen."],
+["Akkusativ","Wir kaufen ___ Auto.",["ein","einen","einem"],"Neutro: all'accusativo ein resta ein."],
+["Akkusativ","Siehst du ___ Frau dort?",["die","der","den"],"Femminile: all'accusativo die resta die."],
+["Akkusativ","Ich trinke ___ Kaffee.",["den","der","dem"],"der Kaffee → accusativo den."],
+["Akkusativ","Er hat ___ Zeit.",["keine","kein","keinen"],"die Zeit (f.) → keine."],
+["Akkusativ","Ich brauche ___ Schlüssel.",["meinen","mein","meinem"],"der Schlüssel (m.) → meinen all'accusativo."],
+["Akkusativ","Es gibt hier ___ Supermarkt.",["einen","ein","einem"],"es gibt + accusativo; der Supermarkt → einen."],
+["Dativ","Ich helfe ___ Mutter.",["der","die","den"],"helfen regge il dativo; femminile → der."],
+["Dativ","Das Buch gehört ___ Lehrer.",["dem","den","der"],"gehören + dativo; maschile → dem."],
+["Dativ","Ich gebe ___ Kind einen Apfel.",["dem","das","den"],"Chi riceve va al dativo: das Kind → dem Kind."],
+["Dativ","Wie geht es ___?",["dir","du","dich"],"Wie geht es + dativo: mir, dir, ihm, ihr…"],
+["Dativ","Ich wohne bei ___ Eltern.",["meinen","meine","meiner"],"bei + dativo; plurale dativo: -en."],
+["Dativ","Kannst du ___ helfen?",["mir","mich","ich"],"helfen + dativo → mir."],
+["Dativ","Ich schenke ___ Freundin Blumen.",["meiner","meine","meinen"],"A chi? → dativo; femminile: meiner."],
+["Dativ","Die Jacke passt ___ nicht. (a lui)",["ihm","ihn","er"],"passen + dativo: ihm."],
+["Preposizioni","Ich fahre mit ___ Bus.",["dem","den","der"],"mit vuole sempre il dativo."],
+["Preposizioni","Nach ___ Arbeit gehe ich nach Hause.",["der","die","dem"],"nach + dativo; die Arbeit → der Arbeit."],
+["Preposizioni","Das Geschenk ist für ___ Vater.",["meinen","meinem","mein"],"für vuole sempre l'accusativo."],
+["Preposizioni","Wir gehen durch ___ Park.",["den","dem","der"],"durch + accusativo."],
+["Preposizioni","Ich komme ___ Italien.",["aus","von","nach"],"Provenienza da un paese: aus."],
+["Preposizioni","Ich fahre ___ Deutschland.",["nach","in","zu"],"Paesi senza articolo e città: nach."],
+["Preposizioni","Ich gehe ___ Arzt.",["zum","zur","nach"],"Da una persona: zu + dem = zum."],
+["Preposizioni","Ich gehe ___ Schule.",["zur","zum","nach"],"die Schule → zu + der = zur."],
+["Preposizioni","Ich lerne ___ einem Jahr Deutsch.",["seit","vor","für"],"Da (tempo che dura ancora): seit + dativo."],
+["Preposizioni","___ zwei Jahren war ich in Berlin.",["Vor","Seit","Nach"],"Due anni fa: vor + dativo."],
+["Preposizioni","Der Kurs beginnt ___ Montag.",["am","im","um"],"Giorni: am. Mesi e stagioni: im. Ore: um."],
+["Preposizioni","Der Film beginnt ___ 20 Uhr.",["um","am","im"],"Orari precisi: um."],
+["Preposizioni","___ Sommer fahren wir ans Meer.",["Im","Am","Um"],"Stagioni e mesi: im."],
+["Preposizioni","Ich fahre ohne ___ Bruder.",["meinen","meinem","mein"],"ohne + accusativo."],
+["Wechselpräp.","Das Buch liegt auf ___ Tisch.",["dem","den","der"],"Wo? (stato) → dativo."],
+["Wechselpräp.","Ich lege das Buch auf ___ Tisch.",["den","dem","der"],"Wohin? (movimento verso) → accusativo."],
+["Wechselpräp.","Wir gehen heute ___ Kino.",["ins","im","in dem"],"Wohin? in + das = ins."],
+["Wechselpräp.","Ich bin gerade ___ Supermarkt.",["im","in den","ins"],"Wo? in + dem = im."],
+["Wechselpräp.","Hängst du das Bild an ___ Wand?",["die","der","den"],"Wohin? → accusativo; die Wand → die."],
+["Wechselpräp.","Die Katze schläft unter ___ Bett.",["dem","das","den"],"Wo? → dativo; das Bett → dem Bett."],
+["Wechselpräp.","Stell die Flasche in ___ Kühlschrank!",["den","dem","der"],"stellen = movimento (Wohin?) → accusativo."],
+["Wechselpräp.","Im Sommer fahren wir ___ Meer.",["ans","am","im"],"Wohin? an + das = ans Meer."],
+["Modali","Ich ___ heute nicht kommen.",["kann","können","kannst"],"können: ich kann (1ª e 3ª sing. senza desinenza)."],
+["Modali","Du ___ mehr Wasser trinken.",["musst","muss","müssen"],"müssen: du musst."],
+["Modali","___ ich hier rauchen?",["Darf","Dürfen","Darfst"],"dürfen: ich darf."],
+["Modali","Ich möchte einen Kaffee ___.",["trinken","trinke","getrunken"],"Col modale l'infinito va in fondo alla frase."],
+["Modali","Er ___ kein Fleisch essen.",["will","wollt","willst"],"wollen: er will."],
+["Modali","Der Arzt sagt, ich ___ im Bett bleiben.",["soll","sollst","sollen"],"sollen: consiglio o incarico di un altro; ich soll."],
+["Modali","Hier ___ man nicht parken.",["darf","dürfen","darfst"],"man = 3ª singolare: man darf nicht = è vietato."],
+["Perfekt","Gestern ___ ich nach Berlin gefahren.",["bin","habe","war"],"Verbi di movimento: Perfekt con sein."],
+["Perfekt","Wir haben Pizza ___.",["gegessen","geessen","essen"],"essen → gegessen (irregolare)."],
+["Perfekt","Hast du gut ___?",["geschlafen","geschläft","schlafen"],"schlafen → geschlafen."],
+["Perfekt","Er ___ um 7 Uhr aufgestanden.",["ist","hat","wird"],"aufstehen: cambiamento di stato → sein."],
+["Perfekt","Ich habe dich gestern ___.",["angerufen","geanrufen","anrufen"],"Separabili: ge- tra prefisso e verbo → an-ge-rufen."],
+["Perfekt","Sie hat ein Buch ___.",["gekauft","kaufte","gekaufen"],"Verbo regolare: ge- + radice + -t."],
+["Perfekt","Ich habe das nicht ___.",["verstanden","geverstanden","verstehen"],"Prefissi be-, ver-, er-, ent-: niente ge-."],
+["Perfekt","Wir ___ zu Hause geblieben.",["sind","haben","waren"],"bleiben vuole sein, anche senza movimento."],
+["Perfekt","Er hat in Wien ___.",["studiert","gestudiert","studieren"],"Verbi in -ieren: participio senza ge-."],
+["Perfekt","Was ___ passiert?",["ist","hat","war"],"passieren → sein: Was ist passiert?"],
+["Separabili","Wann ___ der Zug an?",["kommt","ankommt","kommen"],"ankommen: verbo coniugato in 2ª posizione, an alla fine."],
+["Separabili","Ich kaufe heute im Supermarkt ___.",["ein","an","auf"],"einkaufen → ich kaufe … ein."],
+["Separabili","Kannst du mich morgen ___?",["anrufen","rufen an","anrufst"],"Con un modale il separabile resta unito, all'infinito."],
+["Separabili","Ich ___ um sechs Uhr auf.",["stehe","aufstehe","stehen"],"aufstehen → ich stehe … auf."],
+["Separabili","Wir laden dich zur Party ___.",["ein","an","mit"],"einladen → wir laden … ein."],
+["Ordine","Heute ___ ins Kino.",["gehe ich","ich gehe","ich ins gehe"],"Il verbo è sempre in 2ª posizione → inversione."],
+["Ordine","Ich lerne Deutsch, weil ich in Wien ___.",["arbeiten möchte","möchte arbeiten","möchte ich arbeiten"],"Dopo weil il verbo coniugato va in fondo."],
+["Ordine","Ich glaube, dass er krank ___.",["ist","sein","bist"],"Dopo dass il verbo va in fondo."],
+["Ordine","___ Deutsch?",["Sprichst du","Du sprichst","Sprechen du"],"Domanda sì/no: verbo in 1ª posizione."],
+["Ordine","Wenn es regnet, ___ zu Hause.",["bleibe ich","ich bleibe","ich bleiben"],"La subordinata conta come 1ª posizione → poi il verbo."],
+["Ordine","Ich bin müde, ___ ich schlecht geschlafen habe.",["weil","denn","deshalb"],"Verbo in fondo → serve weil (denn non sposta il verbo)."],
+["Ordine","Am Samstag ___ wir Freunde.",["besuchen","besucht","zu besuchen"],"Tempo in 1ª posizione, verbo coniugato in 2ª."],
+["Connettori","Ich weiß nicht, ___ er heute kommt.",["ob","wenn","weil"],"Domanda indiretta sì/no: ob."],
+["Connettori","___ ich Zeit habe, besuche ich dich.",["Wenn","Ob","Denn"],"Se / quando (condizione): wenn."],
+["Connettori","Er sagt, ___ er morgen arbeiten muss.",["dass","das","denn"],"Che (congiunzione) = dass, con doppia s."],
+["Connettori","Ich bleibe zu Hause, ___ ich bin krank.",["denn","weil","dass"],"Il verbo resta in 2ª posizione → denn."],
+["Connettori","Es regnet, ___ nehme ich einen Schirm.",["deshalb","weil","denn"],"deshalb occupa la 1ª posizione, poi viene il verbo."],
+["Connettori","Ich möchte kommen, ___ ich habe keine Zeit.",["aber","weil","dass"],"aber = ma; non cambia l'ordine."],
+["Connettori","Hast du Lust, ins Kino ___?",["zu gehen","gehen","gegangen"],"Lust haben + zu + infinito."],
+["Connettori","Zuerst frühstücke ich, ___ gehe ich zur Arbeit.",["dann","weil","dass"],"zuerst … dann: prima … poi."],
+["Pronomi","Das ist ___ Schwester. (mia)",["meine","mein","meinen"],"die Schwester (f.) → meine."],
+["Pronomi","Wie heißt ___ Hund? (tuo)",["dein","deine","deinen"],"der Hund, nominativo → dein."],
+["Pronomi","Ich liebe ___. (te)",["dich","dir","du"],"lieben + accusativo → dich."],
+["Pronomi","Das ist ___ Auto. (loro)",["ihr","sein","euer"],"loro → ihr."],
+["Pronomi","Gefällt ___ das Buch? (a te)",["dir","dich","du"],"gefallen + dativo."],
+["Pronomi","Kennst du Anna? – Ja, ich kenne ___.",["sie","ihr","ihn"],"kennen + accusativo; femminile → sie."],
+["Pronomi","Wo ist der Schlüssel? – ___ liegt auf dem Tisch.",["Er","Es","Ihn"],"der Schlüssel è maschile → er."],
+["Pronomi","Herr Weber, ist das ___ Tasche?",["Ihre","deine","Ihr"],"Forma di cortesia: Ihr-, con maiuscola; die Tasche → Ihre."],
+["Riflessivi","Ich freue ___ auf den Urlaub.",["mich","mir","sich"],"sich freuen: ich freue mich."],
+["Riflessivi","Wir treffen ___ um acht.",["uns","sich","euch"],"sich treffen: wir treffen uns."],
+["Riflessivi","Interessierst du ___ für Sport?",["dich","dir","sich"],"sich interessieren: du interessierst dich."],
+["Riflessivi","Er zieht ___ schnell an.",["sich","ihn","ihm"],"3ª persona: sempre sich."],
+["Riflessivi","Setzen Sie ___ bitte!",["sich","Sie","Ihnen"],"Forma di cortesia: riflessivo sich."],
+["Riflessivi","Ich wasche ___ die Hände.",["mir","mich","sich"],"Se c'è un altro oggetto (die Hände), il riflessivo va al dativo: mir."],
+["Aggettivi","Das ist ein schön___ Haus.",["-es","-e","-en"],"ein + neutro nominativo: -es (ein schönes Haus)."],
+["Aggettivi","Ich habe einen neu___ Computer.",["-en","-er","-e"],"Maschile accusativo: sempre -en."],
+["Aggettivi","Der alt___ Mann wohnt hier.",["-e","-er","-en"],"der + nominativo: -e."],
+["Aggettivi","Sie trägt eine rot___ Jacke.",["-e","-en","-er"],"eine + femminile (nom./acc.): -e."],
+["Aggettivi","Ich wohne in einer klein___ Wohnung.",["-en","-e","-er"],"Al dativo l'aggettivo prende sempre -en."],
+["Aggettivi","Das sind nett___ Leute.",["-e","-en","-er"],"Plurale senza articolo, nominativo: -e."],
+["Aggettivi","Wir fahren mit dem neu___ Auto.",["-en","-em","-e"],"Dativo con articolo: -en."],
+["Aggettivi","Ein gut___ Freund hilft immer.",["-er","-e","-en"],"ein + maschile nominativo: -er (ein guter Freund)."],
+["Aggettivi","Ich mag die klein___ Kinder.",["-en","-e","-es"],"Plurale con articolo: -en."],
+["Imperativo","___ bitte das Fenster! (du)",["Öffne","Öffnest","Öffnen"],"Imperativo du: radice senza -st (öffne!)."],
+["Imperativo","___ Sie bitte hier!",["Warten","Wartet","Warte"],"Forma Sie: infinito + Sie."],
+["Imperativo","___ mir bitte! (du, helfen)",["Hilf","Helf","Hilfst"],"e → i resta anche all'imperativo: hilf!"],
+["Imperativo","Kinder, ___ leise! (ihr)",["seid","sei","sind"],"sein: sei! (du), seid! (ihr), seien Sie!"],
+["Imperativo","___ nicht so schnell! (du, fahren)",["Fahr","Fähr","Fährst"],"a → ä sparisce all'imperativo: fahr!"],
+["Imperativo","___ mich bitte morgen an! (du)",["Ruf","Rufst","Anruf"],"Separabile: Ruf … an!"],
+["Konjunktiv II","___ Sie mir bitte helfen?",["Könnten","Konnten","Kann"],"Richiesta gentile: Könnten Sie …?"],
+["Konjunktiv II","Ich ___ gern einen Tee.",["hätte","hatte","wäre"],"Ich hätte gern … = vorrei."],
+["Konjunktiv II","Ich ___ gern nach Japan fahren.",["würde","wurde","wäre"],"würde + infinito = condizionale."],
+["Konjunktiv II","Du ___ mehr schlafen. (consiglio)",["solltest","sollen","sollt"],"Consiglio: du solltest …"],
+["Konjunktiv II","___ ich bitte die Rechnung haben?",["Könnte","Könnten","Kannst"],"ich könnte = potrei."],
+["Konjunktiv II","Das ___ toll!",["wäre","würde","hätte"],"Das wäre toll = sarebbe fantastico."],
+["Negazione","Ich habe ___ Auto.",["kein","nicht","keinen"],"Nome con articolo indeterminativo → kein (das Auto: kein)."],
+["Negazione","Das ist ___ richtig.",["nicht","kein","keine"],"Aggettivi e verbi si negano con nicht."],
+["Negazione","Ich komme heute ___.",["nicht","kein","nichts"],"Negare il verbo: nicht."],
+["Negazione","Ich habe ___ gegessen. (niente)",["nichts","kein","niemand"],"nichts = niente; niemand = nessuno."],
+["Negazione","Trinkst du keinen Kaffee? – ___, ich trinke gern Kaffee.",["Doch","Ja","Nein"],"Per rispondere «sì» a una domanda negativa: doch."],
+["Domande","___ wohnst du? – In Mailand.",["Wo","Woher","Wohin"],"Wo = dove (stato)."],
+["Domande","___ fährst du im Sommer? – Nach Spanien.",["Wohin","Wo","Woher"],"Wohin = verso dove."],
+["Domande","___ kommt der Zug an? – Um 9 Uhr.",["Wann","Wie lange","Was"],"Wann = quando."],
+["Domande","___ kostet das Ticket?",["Wie viel","Wie viele","Wie lange"],"Wie viel = quanto (non numerabile / prezzo)."],
+["Domande","___ gehört die Tasche? – Mir.",["Wem","Wen","Wer"],"Dativo → wem."],
+["Domande","___ Farbe magst du?",["Welche","Welcher","Was"],"die Farbe → welche."],
+["Domande","___ dauert der Kurs? – Drei Monate.",["Wie lange","Wann","Wie viel"],"Durata: wie lange."],
+["Verbo + prep.","Ich warte ___ den Bus.",["auf","für","an"],"warten auf + accusativo."],
+["Verbo + prep.","Ich denke oft ___ dich.",["an","auf","über"],"denken an + accusativo."],
+["Verbo + prep.","Wir sprechen ___ das Wetter.",["über","an","auf"],"sprechen über + accusativo."],
+["Verbo + prep.","Ich interessiere mich ___ Kunst.",["für","an","über"],"sich interessieren für."],
+["Verbo + prep.","Ich freue mich ___ das Wochenende. (deve ancora arrivare)",["auf","über","für"],"sich freuen auf = non vedere l'ora; über = per qualcosa di già successo."],
+["Verbo + prep.","Ich habe Angst ___ Hunden.",["vor","von","für"],"Angst haben vor + dativo."],
+["Verbo + prep.","Sie telefoniert ___ ihrer Mutter.",["mit","zu","bei"],"telefonieren mit + dativo."],
+["Comparativo","Berlin ist ___ als München.",["größer","groß","am größten"],"Comparativo: -er + als (groß → größer)."],
+["Comparativo","Ich trinke ___ Tee als Kaffee.",["lieber","gerner","mehr gern"],"gern → lieber → am liebsten."],
+["Comparativo","Sie ist so alt ___ ich.",["wie","als","dass"],"Uguaglianza: so … wie."],
+["Comparativo","Das ist das ___ Auto.",["schnellste","schneller","schnellsten"],"Superlativo attributivo: das schnellste Auto."],
+["Comparativo","Das Essen hier ist ___ als dort.",["besser","guter","mehr gut"],"gut → besser → am besten."],
+["Comparativo","Im Winter ist es hier ___.",["am kältesten","kälteste","am kälter"],"Superlativo predicativo: am + -sten."],
+["Comparativo","Ich habe ___ Zeit als du.",["mehr","viel","mehrer"],"viel → mehr → am meisten."],
+["Präteritum","Gestern ___ ich krank.",["war","bin","habe"],"sein si usa soprattutto al Präteritum: ich war."],
+["Präteritum","Wir ___ keine Zeit.",["hatten","hattet","hatte"],"haben → wir hatten."],
+["Präteritum","Als Kind ___ ich nicht schwimmen.",["konnte","kann","könnte"],"Modali al passato: Präteritum → ich konnte."],
+["Präteritum","Wo ___ du gestern?",["warst","war","wart"],"sein: du warst."],
+["Präteritum","Ich ___ gestern lange arbeiten.",["musste","muss","gemusst"],"müssen → ich musste."],
+["Futuro","Morgen ___ es regnen.",["wird","werdet","wirst"],"werden + infinito: es wird regnen."],
+["Futuro","Ich ___ nächstes Jahr nach Wien ziehen.",["werde","wird","würde"],"Futuro: ich werde … ziehen."],
+["Varie","«Es ist halb drei» significa:",["2:30","3:30","3:15"],"halb drei = mezz'ora prima delle tre."],
+["Varie","«Viertel vor acht» è:",["7:45","8:15","8:45"],"vor = meno: le otto meno un quarto."],
+["Varie","«Ich habe Hunger» significa:",["Ho fame","Ho sete","Ho sonno"],"Hunger = fame, Durst = sete."],
+["Varie","Il plurale di «das Buch» è:",["die Bücher","die Buchs","die Büche"],"Molti neutri: Umlaut + -er."],
+["Varie","Ich ___ 31 Jahre alt.",["bin","habe","werde"],"L'età si dice con sein: Ich bin … Jahre alt."],
+["Varie","Heute ist der ___ Mai. (3)",["dritte","drei","dritten"],"Date: numero ordinale; der dritte Mai."],
+["Varie","Ich habe ___ 3. Mai Geburtstag.",["am","im","um"],"Date: am + ordinale (am dritten Mai)."],
+["Plurali","Il plurale di «der Apfel» è:",["die Äpfel","die Apfeln","die Apfels"],"Solo Umlaut: der Apfel → die Äpfel."],
+["Plurali","Il plurale di «die Frau» è:",["die Frauen","die Fraue","die Fräue"],"Femminili: quasi sempre -(e)n."],
+["Plurali","Il plurale di «das Auto» è:",["die Autos","die Auten","die Autoe"],"Parole straniere che finiscono in vocale: -s."],
+["Plurali","Il plurale di «das Kind» è:",["die Kinder","die Kinde","die Kinden"],"Molti neutri brevi: -er."],
+["Plurali","Il plurale di «der Lehrer» è:",["die Lehrer","die Lehrers","die Lehrern"],"Maschili in -er: invariati (Lehrern solo al dativo)."],
+["Plurali","Il plurale di «die Stadt» è:",["die Städte","die Stadten","die Städter"],"Umlaut + -e: die Städte."],
+["Plurali","Ich spiele mit den ___.",["Kindern","Kinder","Kinds"],"Dativo plurale: il nome prende -n (mit den Kindern)."],
+["Indefiniti","Ist hier ___? – Nein, das Büro ist leer.",["jemand","niemand","etwas"],"jemand = qualcuno; niemand = nessuno."],
+["Indefiniti","Ich habe Hunger. Ich möchte ___ essen.",["etwas","nichts","jemand"],"etwas = qualcosa."],
+["Indefiniti","___ Kinder gehen in die Schule.",["Alle","Alles","Jeder"],"alle + plurale; jeder + singolare; alles = tutto."],
+["Indefiniti","___ Tag lerne ich Deutsch.",["Jeden","Jeder","Alle"],"Tempo all'accusativo: jeden Tag."],
+["Indefiniti","In Deutschland isst ___ viel Brot.",["man","Mann","jemand"],"man = «si» impersonale, con verbo alla 3ª singolare."],
+["Indefiniti","Möchtest du noch ___ Kaffee?",["etwas","jemand","alle"],"etwas Kaffee = un po' di caffè."],
+["Possesso","Das ist das Auto ___ Vater.",["von meinem","von mein","von meinen"],"Possesso a livello A2: von + dativo."],
+["Possesso","Das ist ___ Buch. (di Anna)",["Annas","Anna's","von Annas"],"Coi nomi propri: -s senza apostrofo."],
+["Dativ","Ich danke ___ für die Hilfe. (a te)",["dir","dich","du"],"danken + dativo."],
+["Dativ","Das Essen schmeckt ___ gut. (a me)",["mir","mich","ich"],"schmecken + dativo."],
+["Dativ","Kannst du ___ das Salz geben?",["mir","mich","mein"],"A chi? → dativo: mir."],
+["Dativ","Er antwortet ___ Lehrerin.",["der","die","den"],"antworten + dativo; femminile → der."],
+["Akkusativ","Ich rufe ___ morgen an. (lui)",["ihn","ihm","er"],"anrufen + accusativo: ihn."],
+["Akkusativ","Ich besuche ___ Großeltern.",["meine","meinen","meiner"],"Accusativo plurale: meine."],
+["Infinito con zu","Ich habe vergessen, Brot ___.",["zu kaufen","kaufen","gekauft"],"vergessen + zu + infinito."],
+["Infinito con zu","Ich habe keine Zeit, dich ___.",["anzurufen","zu anrufen","anrufen"],"Separabili: zu va in mezzo → an-zu-rufen."],
+["Infinito con zu","Ich muss heute lange ___.",["arbeiten","zu arbeiten","gearbeitet"],"Dopo i verbi modali niente zu."],
+["Infinito con zu","Es ist schön, dich ___.",["zu sehen","sehen","gesehen"],"Es ist + aggettivo + zu + infinito."],
+["Infinito con zu","Ich versuche, pünktlich ___.",["zu sein","sein","bin"],"versuchen + zu + infinito."],
+["Perfekt","Wann ___ du geboren?",["bist","hast","wirst"],"geboren sein: Wann bist du geboren?"],
+["Perfekt","Ich habe meine Tasche ___.",["verloren","verliert","geverloren"],"verlieren → verloren (prefisso ver-: niente ge-)."],
+["Perfekt","Der Film hat um acht ___.",["begonnen","gebeginnt","begonnt"],"beginnen → begonnen."],
+["Perfekt","Wir haben uns im Urlaub ___.",["kennengelernt","gekennenlernt","kennenlernen"],"kennenlernen è separabile: kennen-ge-lernt."],
+["Perfekt","Ich bin gestern spät ___.",["eingeschlafen","eingeschlaft","geeinschlafen"],"einschlafen: cambiamento di stato → sein + eingeschlafen."],
+["Perfekt","Hast du das Fenster ___?",["zugemacht","gezumacht","zumachen"],"zumachen → zu-ge-macht."],
+["Ordine","Kannst du mir sagen, wann der Zug ___?",["abfährt","fährt ab","abfahren"],"Nella subordinata il separabile resta unito, in fondo."],
+["Ordine","Ich weiß nicht, wo er ___.",["wohnt","wohnen","gewohnt"],"Domanda indiretta: verbo coniugato in fondo."],
+["Connettori","Er kommt nicht, ___ er krank ist.",["weil","denn","deshalb"],"Verbo in fondo → weil."],
+["Connettori","Ich war müde, ___ bin ich früh ins Bett gegangen.",["deshalb","weil","dass"],"deshalb + verbo subito dopo."],
+["Connettori","___ ich nach Hause komme, koche ich.",["Wenn","Wann","Ob"],"wenn = quando / se; wann solo nelle domande."],
+["Connettori","___ kommst du nach Hause?",["Wann","Wenn","Ob"],"Nelle domande: wann."],
+["Preposizioni","Ich wohne ___ Italien.",["in","nach","zu"],"Stato in un paese: in."],
+["Preposizioni","Ich bin ___ Hause.",["zu","nach","bei"],"zu Hause = a casa (stato); nach Hause = verso casa."],
+["Preposizioni","Ich gehe jetzt ___ Hause.",["nach","zu","in"],"Movimento: nach Hause."],
+["Preposizioni","Das Geschenk ist ___ meiner Oma.",["von","aus","für"],"von + dativo = da parte di; für vorrebbe l'accusativo (meine)."],
+["Preposizioni","Wir treffen uns ___ dem Kino.",["vor","für","durch"],"vor + dativo = davanti a."],
+["Preposizioni","Von Montag ___ Freitag arbeite ich.",["bis","zu","nach"],"von … bis …"],
+["Preposizioni","Ich bin gerade ___ Arzt.",["beim","zum","im"],"Stato presso una persona: bei + dem = beim."],
+["Riflessivi","Ich habe ___ erkältet.",["mich","mir","sich"],"sich erkälten: ich habe mich erkältet."],
+["Riflessivi","Beeil ___!",["dich","dir","sich"],"sich beeilen, imperativo du: Beeil dich!"],
+["Imperativo","___ Sie bitte Platz!",["Nehmen","Nimm","Nehmt"],"Forma Sie: Nehmen Sie Platz!"],
+["Imperativo","___ keine Angst! (du)",["Hab","Hast","Haben"],"haben, imperativo du: Hab!"],
+["Konjunktiv II","Wie ___ es mit Samstag?",["wäre","würde","hätte"],"Wie wäre es mit …? = Che ne dici di …?"],
+["Konjunktiv II","An deiner Stelle ___ ich zum Arzt gehen.",["würde","wäre","hätte"],"Consiglio: An deiner Stelle würde ich …"],
+["Domande","___ alt bist du?",["Wie","Was","Wer"],"Wie alt = quanti anni."],
+["Domande","___ ist das? – Das ist mein Bruder.",["Wer","Wen","Wem"],"Nominativo: wer."],
+["Domande","___ lernst du Deutsch? – Weil ich in Deutschland wohne.",["Warum","Wann","Wie"],"Warum = perché (domanda); risposta con weil."]
+];
+var GTOP=[];GR.forEach(function(g){if(GTOP.indexOf(g[0])<0)GTOP.push(g[0]);});
+
+/* ================== FRASI ================== */
+var SENT=[
+["Oggi vado al cinema.","Heute gehe ich ins Kino",".",["Ich gehe heute ins Kino"]],
+["Mi alzo ogni giorno alle sette.","Ich stehe jeden Tag um sieben Uhr auf",".",["Jeden Tag stehe ich um sieben Uhr auf"]],
+["Ieri ho visto un film.","Ich habe gestern einen Film gesehen",".",["Gestern habe ich einen Film gesehen"]],
+["Imparo il tedesco perché vorrei lavorare in Austria.","Ich lerne Deutsch, weil ich in Österreich arbeiten möchte",".",[]],
+["Puoi aiutarmi, per favore?","Kannst du mir bitte helfen","?",[]],
+["Nel fine settimana siamo andati a Monaco.","Am Wochenende sind wir nach München gefahren",".",["Wir sind am Wochenende nach München gefahren"]],
+["Credo che oggi lui non venga.","Ich glaube, dass er heute nicht kommt",".",[]],
+["Se ho tempo, vado a nuotare.","Wenn ich Zeit habe, gehe ich schwimmen",".",[]],
+["Vorrei prenotare un tavolo per due persone.","Ich möchte einen Tisch für zwei Personen reservieren",".",[]],
+["Mio fratello abita a Berlino da due anni.","Mein Bruder wohnt seit zwei Jahren in Berlin",".",[]],
+["Domani devo alzarmi presto.","Ich muss morgen früh aufstehen",".",["Morgen muss ich früh aufstehen"]],
+["Hai tempo sabato?","Hast du am Samstag Zeit","?",[]],
+["Mi interesso di musica.","Ich interessiere mich für Musik",".",[]],
+["Ieri mi ha telefonato.","Er hat mich gestern angerufen",".",["Gestern hat er mich angerufen"]],
+["Può ripetere, per favore?","Können Sie das bitte wiederholen","?",[]],
+["Sono stanco, perciò vado a letto.","Ich bin müde, deshalb gehe ich ins Bett",".",[]],
+["Il treno arriva alle dieci.","Der Zug kommt um zehn Uhr an",".",["Um zehn Uhr kommt der Zug an"]],
+["Dov'è la farmacia più vicina?","Wo ist die nächste Apotheke","?",[]],
+["Non so se lei viene domani.","Ich weiß nicht, ob sie morgen kommt",".",[]],
+["Dammi il libro, per favore.","Gib mir bitte das Buch",".",["Gib mir das Buch bitte","Bitte gib mir das Buch"]],
+["Non vedo l'ora che arrivi il fine settimana.","Ich freue mich auf das Wochenende",".",[]],
+["In estate vogliamo andare in Italia.","Wir wollen im Sommer nach Italien fahren",".",["Im Sommer wollen wir nach Italien fahren"]],
+["Oggi non ho voglia di cucinare.","Ich habe heute keine Lust zu kochen",".",["Heute habe ich keine Lust zu kochen"]],
+["Che cosa hai fatto ieri?","Was hast du gestern gemacht","?",[]],
+["Dopo il lavoro devo fare la spesa.","Ich muss nach der Arbeit einkaufen",".",["Nach der Arbeit muss ich einkaufen"]],
+["Lei è più alta di suo fratello.","Sie ist größer als ihr Bruder",".",[]],
+["Possiamo incontrarci alle otto?","Können wir uns um acht Uhr treffen","?",[]],
+["Ho dimenticato la chiave a casa.","Ich habe den Schlüssel zu Hause vergessen",".",[]],
+["Questo vestito mi piace molto.","Das Kleid gefällt mir sehr gut",".",[]],
+["Ieri ero malato e sono rimasto a casa.","Gestern war ich krank und bin zu Hause geblieben",".",[]],
+["Vado dal medico perché ho la febbre.","Ich gehe zum Arzt, weil ich Fieber habe",".",[]],
+["Mi può dire dov'è la stazione?","Können Sie mir sagen, wo der Bahnhof ist","?",[]],
+["Ho dimenticato di comprare il pane.","Ich habe vergessen, Brot zu kaufen",".",[]],
+["Mi piacerebbe viaggiare di più.","Ich würde gern mehr reisen",".",[]],
+["Da quanto tempo impari il tedesco?","Wie lange lernst du schon Deutsch","?",[]],
+["Abito in Germania da un mese.","Ich wohne seit einem Monat in Deutschland",".",[]],
+["Lo scorso fine settimana sono rimasto a casa.","Letztes Wochenende bin ich zu Hause geblieben",".",["Ich bin letztes Wochenende zu Hause geblieben"]],
+["Dovresti andare dal medico.","Du solltest zum Arzt gehen",".",[]],
+["A che ora parte il treno per Berlino?","Um wie viel Uhr fährt der Zug nach Berlin ab","?",[]],
+["Non sono potuto venire perché ero malato.","Ich konnte nicht kommen, weil ich krank war",".",[]],
+["Mi dia un chilo di mele, per favore.","Geben Sie mir bitte ein Kilo Äpfel",".",["Geben Sie mir ein Kilo Äpfel bitte","Bitte geben Sie mir ein Kilo Äpfel"]],
+["Ti chiamo quando arrivo.","Ich rufe dich an, wenn ich ankomme",".",[]],
+["La mia ragazza parla tedesco meglio di me.","Meine Freundin spricht besser Deutsch als ich",".",[]],
+["Il sabato faccio sempre la spesa.","Am Samstag kaufe ich immer ein",".",["Ich kaufe am Samstag immer ein","Ich kaufe immer am Samstag ein"]],
+["Hai voglia di bere un caffè?","Hast du Lust, einen Kaffee zu trinken","?",[]],
+["Ieri sera siamo andati al ristorante.","Gestern Abend sind wir ins Restaurant gegangen",".",["Wir sind gestern Abend ins Restaurant gegangen"]]
+];
+
+
+/* ================== PERCORSO ================== */
+var UNITS=[
+{n:"sein e haben",r:"<div class='tw'><table><tr><th></th><th>sein</th><th>haben</th></tr><tr><th>ich</th><td>bin</td><td>habe</td></tr><tr><th>du</th><td>bist</td><td>hast</td></tr><tr><th>er/sie/es</th><td>ist</td><td>hat</td></tr><tr><th>wir</th><td>sind</td><td>haben</td></tr><tr><th>ihr</th><td>seid</td><td>habt</td></tr><tr><th>sie/Sie</th><td>sind</td><td>haben</td></tr></table></div><p>Età, professione, provenienza → <b>sein</b>: Ich <b>bin</b> 31 Jahre alt.</p><p>Fame, sete, tempo → <b>haben</b>: Ich <b>habe</b> Hunger / Zeit.</p>"},
+{n:"Presente: verbi regolari",r:"<p>Radice + <b>-e, -st, -t, -en, -t, -en</b></p><p>mach-: ich mach<b>e</b> · du mach<b>st</b> · er mach<b>t</b> · wir mach<b>en</b> · ihr mach<b>t</b> · sie mach<b>en</b></p><p>Radice in -t / -d: si aggiunge una <b>e</b> → du arbeit<b>e</b>st, er arbeit<b>e</b>t.</p><p>Radice in -ß / -s / -z: du heiß<b>t</b> (solo -t).</p>"},
+{n:"Presente: verbi irregolari",r:"<p>La vocale cambia <b>solo con du e er/sie/es</b>.</p><p><b>e → i:</b> sprechen (du sprichst, er spricht), essen (isst), geben (gibst), helfen (hilfst), nehmen (du nimmst, er nimmt)</p><p><b>e → ie:</b> lesen (du liest), sehen (du siehst)</p><p><b>a → ä:</b> fahren (du fährst), schlafen (schläfst), laufen (läufst), tragen (trägst)</p>"},
+{n:"Domande",r:"<p><b>Sì / no:</b> verbo al primo posto. <b>Kommst</b> du mit?</p><p><b>W-Fragen:</b> parola interrogativa + verbo + soggetto. Wo <b>wohnst</b> du?</p><p>wer chi · was che cosa · wo dove · woher da dove · wohin verso dove · wann quando · wie come · warum perché · wie viel quanto · wie lange per quanto tempo · welch- quale</p><p>wen = chi (accusativo) · wem = a chi (dativo)</p>"},
+{n:"Ordine della frase",r:"<p>Il verbo coniugato sta <b>sempre in 2ª posizione</b>.</p><p>Ich <b>gehe</b> heute ins Kino.<br>Heute <b>gehe</b> ich ins Kino. (il soggetto passa dopo il verbo)</p><p><b>und, aber, oder, denn</b> non occupano una posizione: Ich komme aus Italien <b>und</b> ich wohne in Rom.</p>"},
+{n:"Plurali e negazione",r:"<p>Al plurale l'articolo è sempre <b>die</b>. Tipi: -e (Tag → Tage) · -(e)n (Frau → Frauen) · Umlaut + -er (Buch → Bücher) · -s (Auto → Autos) · invariato (Lehrer → Lehrer).</p><p><b>kein</b> nega i nomi con <i>ein</i> o senza articolo: Ich habe <b>kein</b> Auto.</p><p><b>nicht</b> nega verbi, aggettivi e il resto: Ich komme <b>nicht</b>. Das ist <b>nicht</b> richtig.</p><p>nichts = niente · <b>doch</b> = «sì» in risposta a una domanda negativa.</p>"},
+{n:"Accusativo",r:"<p>È il caso dell'oggetto diretto. Cambia <b>solo il maschile</b>:</p><p>der → <b>den</b> · ein → <b>einen</b> · kein → <b>keinen</b> · mein → <b>meinen</b></p><p>Neutro, femminile e plurale restano uguali al nominativo.</p><p>Verbi tipici: haben, brauchen, kaufen, sehen, suchen, besuchen, <b>es gibt</b>.</p>"},
+{n:"Pronomi e possessivi",r:"<div class='tw'><table><tr><th>Nom.</th><td>ich</td><td>du</td><td>er</td><td>sie</td><td>es</td><td>wir</td><td>ihr</td><td>sie/Sie</td></tr><tr><th>Akk.</th><td>mich</td><td>dich</td><td>ihn</td><td>sie</td><td>es</td><td>uns</td><td>euch</td><td>sie/Sie</td></tr></table></div><p><b>Possessivi:</b> mein, dein, sein (di lui), ihr (di lei), unser, euer, ihr (loro), Ihr (Lei). Prendono le desinenze di <i>ein</i>: mein<b>e</b> Schwester, mein<b>en</b> Bruder (acc.).</p><p><b>Possesso:</b> Annas Buch · das Auto von meinem Vater.</p>"},
+{n:"Verbi modali",r:"<div class='tw'><table><tr><th></th><th>können</th><th>müssen</th><th>wollen</th><th>dürfen</th><th>sollen</th></tr><tr><th>ich / er</th><td>kann</td><td>muss</td><td>will</td><td>darf</td><td>soll</td></tr><tr><th>du</th><td>kannst</td><td>musst</td><td>willst</td><td>darfst</td><td>sollst</td></tr><tr><th>wir / sie</th><td>können</td><td>müssen</td><td>wollen</td><td>dürfen</td><td>sollen</td></tr><tr><th>ihr</th><td>könnt</td><td>müsst</td><td>wollt</td><td>dürft</td><td>sollt</td></tr></table></div><p>Modale in 2ª posizione, <b>infinito in fondo</b>: Ich <b>muss</b> morgen <b>arbeiten</b>.</p><p>ich möchte = vorrei · nicht dürfen = è vietato · nicht müssen = non è necessario.</p>"},
+{n:"Verbi separabili",r:"<p>Il prefisso si stacca e va <b>in fondo</b>: aufstehen → Ich <b>stehe</b> um sieben Uhr <b>auf</b>.</p><p>Con un modale il verbo resta unito, all'infinito: Ich muss früh <b>aufstehen</b>.</p><p>Prefissi separabili: an, auf, aus, ein, mit, zu, ab, um, fern.</p>"},
+{n:"Imperativo",r:"<p><b>du:</b> la radice, senza -st: Komm! Mach! Il cambio e → i resta (Nimm! Hilf! Gib!), a → ä sparisce (Fahr!).</p><p><b>ihr:</b> Kommt! Nehmt!</p><p><b>Sie:</b> Kommen Sie! Nehmen Sie!</p><p><b>sein:</b> Sei! · Seid! · Seien Sie!</p><p>Separabili: Ruf mich <b>an</b>!</p>"},
+{n:"Ora, date e numeri",r:"<p><b>Numeri:</b> prima le unità: 21 = ein<b>und</b>zwanzig, 47 = siebenundvierzig.</p><p><b>Ora:</b> halb drei = 2:30 · Viertel nach neun = 9:15 · Viertel vor acht = 7:45 · zehn vor fünf = 4:50.</p><p><b>um</b> 8 Uhr · <b>am</b> Montag, am Abend, am 3. Mai · <b>im</b> Mai, im Sommer · <b>von</b> 9 <b>bis</b> 12 Uhr.</p><p><b>Date:</b> Heute ist der dritt<b>e</b> Mai. · Ich komme am dritt<b>en</b> Mai.</p>"},
+{n:"Dativo",r:"<p>Risponde a «a chi?».</p><p>der → <b>dem</b> · das → <b>dem</b> · die → <b>der</b> · plurale → <b>den</b> (+ -n sul nome) · ein → einem / einer</p><p><b>Pronomi:</b> mir, dir, ihm, ihr, uns, euch, ihnen / Ihnen.</p><p><b>Verbi col dativo:</b> helfen, danken, gehören, gefallen, schmecken, passen, antworten. Wie geht es <b>dir</b>?</p>"},
+{n:"Preposizioni",r:"<p><b>Sempre accusativo:</b> für, ohne, durch, gegen, um</p><p><b>Sempre dativo:</b> aus, bei, mit, nach, seit, von, zu (zum, zur, beim, vom)</p><p><b>nach</b> + città e paesi · <b>zu</b> + persone e luoghi · <b>in</b> + paese (stato) · <b>aus</b> = provenienza</p><p><b>seit</b> einem Jahr = da un anno · <b>vor</b> zwei Jahren = due anni fa</p><p>zu Hause = a casa (stato) · nach Hause = a casa (movimento)</p>"},
+{n:"Wechselpräpositionen",r:"<p>in, an, auf, über, unter, vor, hinter, neben, zwischen</p><p><b>Wo?</b> (stato) → dativo: Das Buch liegt auf <b>dem</b> Tisch.</p><p><b>Wohin?</b> (movimento verso) → accusativo: Ich lege das Buch auf <b>den</b> Tisch.</p><p>Contrazioni: im, am (dativo) · ins, ans (accusativo).</p><p>sein, liegen, stehen → Wo · gehen, legen, stellen → Wohin.</p>"},
+{n:"Perfekt con haben",r:"<p><b>haben</b> (2ª posizione) + <b>participio</b> in fondo: Ich <b>habe</b> Pizza <b>gegessen</b>.</p><p><b>Regolari:</b> ge- + radice + -t → gemacht, gekauft, gearbeitet</p><p><b>Irregolari:</b> ge- … -en → gegessen, gesehen, geschrieben</p><p><b>Separabili:</b> ein<b>ge</b>kauft, an<b>ge</b>rufen</p><p><b>Senza ge-:</b> be-, ver-, er-, ent- e i verbi in -ieren → besucht, verstanden, studiert</p>"},
+{n:"Perfekt con sein",r:"<p>Vogliono <b>sein</b>:</p><p>• movimento da A a B: gehen, kommen, fahren, fliegen, laufen, ankommen</p><p>• cambiamento di stato: aufstehen, einschlafen, werden, umziehen</p><p>• e in più: <b>sein, bleiben, passieren</b></p><p>Ich <b>bin</b> nach Berlin <b>gefahren</b>. · Was <b>ist</b> passiert?</p>"},
+{n:"Präteritum",r:"<p>Per sein, haben e i modali al passato si usa il Präteritum, non il Perfekt.</p><p><b>sein:</b> war, warst, war, waren, wart, waren</p><p><b>haben:</b> hatte, hattest, hatte, hatten, hattet, hatten</p><p><b>Modali</b> (senza Umlaut): konnte, musste, wollte, durfte, sollte + -, -st, -, -n, -t, -n</p>"},
+{n:"Frasi secondarie",r:"<p>Dopo <b>weil, dass, wenn, ob</b> e nelle domande indirette il verbo coniugato va <b>in fondo</b>; prima ci vuole la virgola.</p><p>Ich lerne Deutsch, weil ich in Wien arbeiten <b>möchte</b>.</p><p>Se la secondaria viene prima, subito dopo c'è il verbo: Wenn ich Zeit habe, <b>komme</b> ich.</p><p><b>denn, und, aber, oder:</b> l'ordine non cambia. <b>deshalb, dann:</b> subito il verbo.</p><p>wenn = quando / se · wann = solo nelle domande · ob = «se» per domande sì/no.</p>"},
+{n:"Riflessivi e verbi con preposizione",r:"<p>ich … <b>mich</b> · du … <b>dich</b> · er/sie … <b>sich</b> · wir … <b>uns</b> · ihr … <b>euch</b> · sie/Sie … <b>sich</b></p><p>Se c'è un altro oggetto, il riflessivo va al dativo: Ich wasche <b>mir</b> die Hände.</p><p>sich freuen <b>auf</b> (cosa futura) / <b>über</b> (cosa successa) · sich interessieren <b>für</b> · warten <b>auf</b> · denken <b>an</b> · sprechen <b>über</b> · telefonieren <b>mit</b> · Angst haben <b>vor</b> (+ dativo)</p>"},
+{n:"Comparativo e superlativo",r:"<p>klein → klein<b>er</b> → am klein<b>sten</b> / der klein<b>ste</b></p><p>Spesso con Umlaut: alt → älter, groß → größer, jung → jünger, kalt → kälter</p><p><b>Irregolari:</b> gut → besser → am besten · viel → mehr → am meisten · gern → lieber → am liebsten</p><p>größer <b>als</b> … · so groß <b>wie</b> …</p>"},
+{n:"Desinenze degli aggettivi",r:"<div class='tw'><table><tr><th></th><th>m.</th><th>n.</th><th>f.</th><th>pl.</th></tr><tr><th>Nom. der</th><td>der gut<b>e</b></td><td>das gut<b>e</b></td><td>die gut<b>e</b></td><td>die gut<b>en</b></td></tr><tr><th>Nom. ein</th><td>ein gut<b>er</b></td><td>ein gut<b>es</b></td><td>eine gut<b>e</b></td><td>gut<b>e</b></td></tr><tr><th>Akk.</th><td>den / einen gut<b>en</b></td><td colspan='3'>come il nominativo</td></tr><tr><th>Dat.</th><td colspan='4'>sempre -<b>en</b></td></tr></table></div><p>Se l'articolo non mostra il genere (ein), lo mostra l'aggettivo: ein gut<b>er</b> Freund, ein schön<b>es</b> Haus.</p>"},
+{n:"Cortesia (Konjunktiv II) e futuro",r:"<p><b>Könnten</b> Sie mir helfen? · Ich <b>hätte</b> gern einen Tee. · Ich <b>würde</b> gern reisen. · Du <b>solltest</b> mehr schlafen. · Das <b>wäre</b> toll. · Wie <b>wäre</b> es mit Samstag?</p><p><b>Futuro:</b> werden + infinito in fondo: ich werde, du wirst, er wird, wir werden. Morgen <b>wird</b> es <b>regnen</b>.</p><p>Spesso basta il presente con un'indicazione di tempo: Morgen fahre ich nach Wien.</p>"},
+{n:"Infinito con zu e indefiniti",r:"<p><b>zu + infinito</b> dopo Lust / Zeit haben, vergessen, versuchen, anfangen, es ist schön: Ich habe vergessen, Brot <b>zu kaufen</b>.</p><p>Separabili: an<b>zu</b>rufen. Mai dopo i modali.</p><p>jemand qualcuno · niemand nessuno · etwas qualcosa · nichts niente</p><p><b>alle</b> + plurale · <b>jeder</b> + singolare · alles = tutto · <b>man</b> = «si» impersonale (+ 3ª singolare)</p>"}
+];
+var EXTRA=[
+[1,"Wir ___ aus Italien.",["sind","seid","ist"],"sein: wir sind."],
+[1,"___ du heute Zeit?",["Hast","Hat","Habt"],"haben: du hast."],
+[1,"Das ___ meine Freundin Anna.",["ist","sind","bist"],"sein: er/sie/es ist."],
+[1,"Ihr ___ sehr nett.",["seid","sind","ist"],"sein: ihr seid."],
+[2,"Er ___ in Berlin. (wohnen)",["wohnt","wohnst","wohnen"],"er/sie/es: radice + -t."],
+[2,"___ du Deutsch? (lernen)",["Lernst","Lernt","Lerne"],"du: radice + -st."],
+[2,"Sie ___ viel. (arbeiten, lei)",["arbeitet","arbeitt","arbeitest"],"Radice in -t: si aggiunge una e → arbeitet."],
+[2,"Wir ___ Fußball. (spielen)",["spielen","spielt","spiele"],"wir: come l'infinito."],
+[5,"Morgen ___ nach Rom.",["fahre ich","ich fahre","ich fahren"],"Tempo al 1° posto → verbo al 2°, poi il soggetto."],
+[5,"Um acht Uhr ___.",["beginnt der Kurs","der Kurs beginnt","der beginnt Kurs"],"Verbo in 2ª posizione: Um acht Uhr beginnt der Kurs."],
+[5,"Am Abend ___ einen Film.",["sehe ich","ich sehe","ich sehen"],"Inversione: Am Abend sehe ich …"],
+[5,"In Italien ___ viel Pasta.",["isst man","man isst","man essen"],"Luogo al 1° posto → verbo al 2°."],
+[5,"Jetzt ___ keine Zeit.",["habe ich","ich habe","ich haben"],"Jetzt habe ich …"],
+[5,"Ich komme aus Italien ___ ich wohne in Rom.",["und","weil","dass"],"und unisce due frasi principali senza cambiare l'ordine."],
+[5,"Vielleicht ___ morgen.",["komme ich","ich komme","ich kommen"],"Anche dopo vielleicht: verbo in 2ª posizione."],
+[7,"Ich suche ___ Bahnhof.",["den","der","dem"],"suchen + accusativo; der Bahnhof → den."],
+[7,"Hast du ___ Stift?",["einen","ein","einem"],"der Stift, accusativo → einen."],
+[7,"Wir besuchen ___ Museum.",["das","den","dem"],"Neutro: all'accusativo resta das."],
+[12,"«Es ist Viertel nach neun» è:",["9:15","9:45","8:45"],"nach = dopo: le nove e un quarto."],
+[12,"«Es ist halb sieben» è:",["6:30","7:30","6:15"],"halb sieben = mezz'ora prima delle sette."],
+[12,"«Es ist zehn vor fünf» è:",["4:50","5:10","5:50"],"vor = meno: le cinque meno dieci."],
+[12,"«Es ist zwanzig nach elf» è:",["11:20","10:40","11:40"],"nach = dopo: le undici e venti."],
+[12,"«siebenundvierzig» è:",["47","74","407"],"Prima le unità: sieben-und-vierzig = 47."],
+[12,"«dreihundertzwölf» è:",["312","320","3012"],"dreihundert + zwölf = 312."],
+[12,"Heute ist Montag. Morgen ist ___.",["Dienstag","Mittwoch","Sonntag"],"Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag."],
+[12,"Der Kurs dauert ___ 9 ___ 12 Uhr.",["von … bis","ab … zu","um … am"],"von … bis … = dalle … alle …"],
+[15,"Das Bild hängt an ___ Wand.",["der","die","den"],"Wo? → dativo; die Wand → der Wand."],
+[15,"Ich stelle den Stuhl neben ___ Tisch.",["den","dem","der"],"stellen = Wohin? → accusativo."],
+[21,"Der Zug ist ___ als der Bus.",["schneller","schnell","am schnellsten"],"Comparativo: -er + als."],
+[21,"Was isst du am ___?",["liebsten","lieber","gern"],"gern → lieber → am liebsten."],
+[21,"Mein Bruder ist ___ als ich.",["älter","alter","am ältesten"],"alt → älter (con Umlaut)."],
+[22,"Ich trinke gern kalt___ Wasser.",["-es","-en","-er"],"Senza articolo, neutro: l'aggettivo prende -es."],
+[22,"Das ist eine gut___ Idee.",["-e","-en","-er"],"eine + femminile nominativo: -e."],
+[22,"Er kommt mit seiner neu___ Freundin.",["-en","-e","-er"],"Dativo: sempre -en."]
+];
+var SENTU=[5,10,16,19,9,17,19,19,9,14,9,4,20,16,9,19,10,4,19,11,20,9,24,16,14,21,20,16,13,18,19,19,24,23,4,14,17,23,12,18,11,19,21,10,24,17];
+var VA1=["Famiglia","Casa","Cibo","Tempo","Città","Lavoro e scuola","Corpo e salute","Aggettivi","Paroline","Espressioni"];
+function grUnit(g){var t=g[0],p=g[1],a=g[2][0],pa=p+" "+a;
+  switch(t){
+  case "Akkusativ":return 7; case "Dativ":return 13;
+  case "Preposizioni":return /^(am|um|im)$/i.test(a)?12:14;
+  case "Wechselpräp.":return 15; case "Modali":return 9;
+  case "Perfekt":return /^(bin|bist|ist|sind)$/.test(a)||/eingeschlafen/.test(a)?17:16;
+  case "Separabili":return 10;
+  case "Ordine":return /weil|dass|Wenn|wann der|wo er/.test(pa)?19:(/Deutsch\?/.test(p)?4:5);
+  case "Connettori":return /zu gehen/.test(a)?24:19;
+  case "Pronomi":case "Possesso":return 8;
+  case "Riflessivi":case "Verbo + prep.":return 20;
+  case "Aggettivi":return 22; case "Imperativo":return 11;
+  case "Konjunktiv II":case "Futuro":return 23;
+  case "Negazione":case "Plurali":return 6;
+  case "Domande":return 4; case "Comparativo":return 21; case "Präteritum":return 18;
+  case "Indefiniti":case "Infinito con zu":return 24;
+  case "Varie":return /plurale/.test(p)?6:(/Jahre alt|Hunger/.test(p)?1:12);
+  }return 12;}
+
+/* ---- registro degli esercizi ---- */
+var IT=[],BY={},VB={};
+VERBS.forEach(function(v){VB[v.inf]=v;});
+function add(o){IT.push(o);BY[o.id]=o;}
+GR.forEach(function(g,i){add({id:"g"+i,k:"g",u:grUnit(g)-1,q:{p:g[1],o:g[2],e:g[3]}});});
+EXTRA.forEach(function(x,i){add({id:"x"+i,k:"g",u:x[0]-1,q:{p:x[1],o:x[2],e:x[3]}});});
+function vb(u,t,list,persons){list.forEach(function(inf,i){persons(i).forEach(function(p){if(VB[inf])add({id:"v|"+inf+"|"+p+"|"+t,k:"v",u:u-1,inf:inf,p:p,t:t});});});}
+vb(1,"pr",["sein","haben"],function(){return [0,1,2,3,4,5];});
+vb(2,"pr",["machen","wohnen","lernen","arbeiten","spielen","kaufen","heißen","finden","trinken"],function(i){return [i%6,(i+3)%6];});
+vb(3,"pr",["fahren","sprechen","essen","lesen","sehen","schlafen","nehmen","geben","helfen","laufen"],function(){return [1,2];});
+vb(9,"pr",["können","müssen","wollen","dürfen","sollen","mögen"],function(){return [0,1];});
+vb(10,"pr",["aufstehen","ankommen","einkaufen","anrufen","einladen","mitnehmen","fernsehen"],function(i){return [i%6];});
+vb(16,"pf",["machen","kaufen","lernen","arbeiten","essen","trinken","sehen","schreiben","nehmen","sprechen","lesen","einkaufen","anrufen","besuchen","verstehen","studieren"],function(i){return [i%6];});
+vb(17,"pf",["gehen","kommen","fahren","fliegen","bleiben","aufstehen","ankommen","umziehen","werden","sein","laufen"],function(i){return [i%6];});
+vb(18,"pt",["sein","haben"],function(){return [0,1,3];});
+vb(18,"pt",["können","müssen","wollen"],function(i){return [i%2?1:0,2+i];});
+SENT.forEach(function(s,i){add({id:"s"+i,k:"s",u:(SENTU[i]||5)-1,s:s});});
+VOC.forEach(function(v){add({id:"w"+v.id,k:"w",u:-1,c:v.c,v:v});});
+IT.forEach(function(it){it.lv=it.k==="w"?(VA1.indexOf(it.c)>=0?1:2):(it.u<12?1:2);});
+var UL=UNITS.map(function(){return [];}),CL={},CORD=[],ALL=IT,LV={1:[],2:[]},GA=[],WA=[];
+IT.forEach(function(it){LV[it.lv].push(it);
+  if(it.k==="w"){WA.push(it);if(!CL[it.c]){CL[it.c]=[];CORD.push(it.c);}CL[it.c].push(it);}
+  else{GA.push(it);UL[it.u].push(it);}});
+CORD.sort(function(a,b){return (VA1.indexOf(a)>=0?0:1)-(VA1.indexOf(b)>=0?0:1);});
+window.DE={UL:UL,IT:IT};
+
+/* ================== STATO ================== */
+var LS="deA1A2v3",IV=[0,1,3,7,16,30];
+var S={it:{},act:{},rule:{},start:0};
+try{var sv=JSON.parse(localStorage.getItem(LS));if(sv&&typeof sv==="object"){for(var k0 in S){if(sv[k0]!=null)S[k0]=sv[k0];}}}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+function today(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5);}
+function mastery(id){var s=S.it[id];return s?Math.min(s.b,3)/3:0;}
+function upd(id,ok){var s=S.it[id],t=today();
+  if(!s){S.it[id]={b:ok?2:0,d:t+(ok?3:1)};return;}
+  if(ok){s.b=Math.min(5,s.b+1);s.d=t+IV[s.b];}else{s.b=s.b>=2?1:0;s.d=t+1;}}
+function pctOf(list){if(!list.length)return 0;var x=0;list.forEach(function(it){x+=mastery(it.id);});return x/list.length*100;}
+function fmt(x){return x.toFixed(1).replace('.',',')+'%';}
+function cnt(list){var c=[0,0,0];list.forEach(function(it){var s=S.it[it.id];if(!s)c[0]++;else if(s.b>=3)c[2]++;else c[1]++;});return c;}
+function streak(){var t=today(),n=0;if(!S.act[t])t--;while(S.act[t]){n++;t--;}return n;}
+
+var app=document.getElementById('app');
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function $(id){return document.getElementById(id);}
+function each(sel,fn){Array.prototype.forEach.call(app.querySelectorAll(sel),fn);}
+
+/* ---- voce ---- */
+var canSpeak=false,deVoice=null;
+try{canSpeak=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=="undefined";}catch(e){}
+function loadVoice(){try{var v=window.speechSynthesis.getVoices();for(var i=0;i<v.length;i++){if(/^de/i.test(v[i].lang)){deVoice=v[i];break;}}}catch(e){}}
+if(canSpeak){try{loadVoice();window.speechSynthesis.addEventListener('voiceschanged',loadVoice);}catch(e){}}
+function speak(t){if(!canSpeak)return;try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t).replace(/…|___/g,''));u.lang='de-DE';if(deVoice)u.voice=deVoice;u.rate=0.9;window.speechSynthesis.speak(u);}catch(e){}}
+function sayBtn(t){return canSpeak?'<button type="button" class="say" data-say="'+esc(t)+'">🔊 Ascolta</button>':'';}
+app.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-say]'):null;if(b){e.stopPropagation();speak(b.getAttribute('data-say'));}});
+
+function norm(s){return String(s).toLowerCase().replace(/[.,!?…"'„“»«]/g,'').replace(/\s+/g,' ').trim();}
+function deUml(s){return s.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');}
+function check(inp,answers){var n=norm(inp);if(!n)return 'no';for(var i=0;i<answers.length;i++){var na=norm(answers[i]);if(n===na)return 'ok';if(deUml(n)===deUml(na))return 'uml';}return 'no';}
+
+/* ================== DOMANDE ================== */
+function vocMC(v,dir){
+  var key=dir==="de"?"it":"de",seen={},d=[];seen[v[key]]=1;
+  var cand=shuffle(VOC.filter(function(x){return x.c===v.c&&x.id!==v.id;})).concat(shuffle(VOC.filter(function(x){return x.c!==v.c;})));
+  for(var i=0;i<cand.length&&d.length<3;i++){if(!seen[cand[i][key]]){seen[cand[i][key]]=1;d.push(cand[i][key]);}}
+  return {kind:"mc",tag:"Lessico · "+v.c,prompt:dir==="de"?v.de:v.it,sub:dir==="de"?"Che cosa significa?":"Come si dice in tedesco?",opts:[v[key]].concat(d),speak:dir==="de"?v.de:null,speakAfter:v.de,explain:esc(v.de)+' = '+esc(v.it)+(v.pl?' · pl. '+esc(v.pl):'')};
+}
+function vocWrite(v){return {kind:"input",tag:"Lessico · "+v.c,prompt:v.it,sub:v.g?"Scrivi in tedesco, con l'articolo":"Scrivi in tedesco",answers:[v.de],bare:v.g?v.bare:null,speakAfter:v.de,explain:'<b>'+esc(v.de)+'</b>'+(v.pl?' · pl. '+esc(v.pl):'')};}
+function verbQ(it){var v=VB[it.inf],p=it.p,p0=PRON[p].split('/')[0],a,ex,tn;
+  if(it.t==="pt"){a=PT[v.inf][p];tn="Präteritum";ex=v.inf+' (Präteritum): '+PT[v.inf].map(function(x,i){return PRON[i].split('/')[0]+' <b>'+x+'</b>';}).join(' · ');}
+  else if(it.t==="pf"){a=AUX[v.aux][p]+" "+v.part;tn="Perfekt (ausiliare + participio)";ex=PRON[p]+' <b>'+a+'</b> · ausiliare <b>'+(v.aux==="s"?"sein":"haben")+'</b>';}
+  else{a=v.pr[p];tn="Präsens";ex=v.inf+': '+v.pr.map(function(x,i){return PRON[i].split('/')[0]+' <b>'+x+'</b>';}).join(' · ');}
+  return {kind:"input",prompt:PRON[p]+" ___",sub:v.inf+" ("+v.it+") · "+tn,answers:[a],speakAfter:p0+" "+a,explain:ex};}
+function buildQ(s){var toks=s[1].split(' '),sh=shuffle(toks),n=0;
+  while(sh.join(' ')===s[1]&&n++<10)sh=shuffle(toks);
+  return {kind:"build",prompt:s[0],sub:"Costruisci la frase in tedesco:",tok:sh,end:s[2],answers:[s[1]].concat(s[3]||[]),speakAfter:s[1]+s[2],explain:'<b>'+esc(s[1]+s[2])+'</b>'};}
+function mkQ(it){var s=S.it[it.id],b=s?s.b:-1,q;
+  if(it.k==="g")q={kind:"mc",prompt:it.q.p,sub:"Scegli l'opzione giusta:",opts:it.q.o,explain:esc(it.q.e)};
+  else if(it.k==="v")q=verbQ(it);
+  else if(it.k==="s")q=buildQ(it.s);
+  else q=b<0?vocMC(it.v,"de"):b<2?vocMC(it.v,"it"):vocWrite(it.v);
+  if(it.k!=="w")q.tag="Unità "+(it.u+1)+" · "+UNITS[it.u].n;
+  q.id=it.id;q.isNew=b<0;return q;}
+
+/* ================== SESSIONI ================== */
+function newGram(n){var out=[];for(var j=0;j<UNITS.length&&out.length<n;j++){var u=(S.start+j)%UNITS.length;
+  UL[u].forEach(function(it){if(out.length<n&&!S.it[it.id])out.push(it);});}return out;}
+function newVoc(n){var out=[];CORD.forEach(function(c){CL[c].forEach(function(it){if(out.length<n&&!S.it[it.id])out.push(it);});});return out;}
+function daily(){var t=today(),due=[];
+  IT.forEach(function(it){var s=S.it[it.id];if(s&&s.d<=t)due.push(it);});
+  due.sort(function(a,b){return S.it[a.id].d-S.it[b.id].d;});var nd=due.length;due=due.slice(0,14);
+  var nNew=Math.max(6,20-due.length),nv=Math.round(nNew*.4),ng=nNew-nv,g=newGram(ng),w=newVoc(nv);
+  if(g.length<ng)w=newVoc(nv+ng-g.length);if(w.length<nv)g=newGram(ng+nv-w.length);
+  return {due:due,nd:nd,g:g,w:w};}
+function withRules(items){var qs=[],last=-1;items.forEach(function(it){if(it.u!==last&&it.u>=0&&!S.rule[it.u])qs.push({kind:"rule",u:it.u});last=it.u;qs.push(mkQ(it));});return qs;}
+function startDaily(){var d=daily();begin("Sessione di oggi",shuffle(d.due).map(mkQ).concat(withRules(d.g),d.w.map(mkQ)));}
+function pickP(list,n){return list.slice().sort(function(x,y){var a=S.it[x.id],b=S.it[y.id];return (a?a.b+1:0)-(b?b.b+1:0);}).slice(0,n);}
+function startPlacement(){var qs=[];UL.forEach(function(l){var c=l.filter(function(it){return it.k==="g"&&!S.it[it.id];});
+  if(c.length<2)c=l.filter(function(it){return it.k!=="s"&&!S.it[it.id];});
+  shuffle(c).slice(0,2).forEach(function(it){qs.push(mkQ(it));});});
+  begin("Test di posizionamento",qs,true);}
+
+var R=null;
+function bar(title){return '<header><div class="flag"></div><h1>'+title+'</h1><button class="back" id="bk">← Menu</button></header>';}
+function bindBack(){$('bk').onclick=home;}
+function begin(title,qs,place){
+  if(!qs.length){app.innerHTML=bar(title)+'<div class="empty">Qui per ora non c\'è niente da fare.</div>';bindBack();return;}
+  R={title:title,qs:qs,i:0,ok:0,tot:0,errs:[],before:pctOf(ALL),place:!!place,pu:{}};render();}
+function render(){
+  var q=R.qs[R.i],n=R.qs.length;
+  var h=bar(R.title)+'<div class="meta"><span>'+(R.i+1)+' di '+n+'</span><span>'+R.ok+' corrette</span></div><div class="bar"><i style="width:'+(R.i/n*100)+'%"></i></div>';
+  if(q.kind==="rule"){
+    app.innerHTML=h+'<div class="rule"><div class="tag">Nuova unità · '+(q.u+1)+'</div><h2>'+esc(UNITS[q.u].n)+'</h2>'+UNITS[q.u].r+'</div><div class="actions"><button class="btn" id="nx">Ho capito, vai agli esercizi →</button></div>';
+    bindBack();window.scrollTo(0,0);$('nx').onclick=function(){S.rule[q.u]=1;save();next();};return;}
+  h+='<div class="q"><div class="tag">'+esc(q.tag)+(q.isNew&&!q.re?' · nuovo':'')+'</div><div class="prompt'+(q.prompt.length>30?' sm':'')+'">'+esc(q.prompt)+'</div>'+(q.sub?'<div class="sub">'+esc(q.sub)+'</div>':'')+(q.speak?sayBtn(q.speak):'');
+  if(q.kind==="mc"){q._o=shuffle(q.opts);h+='<div class="opts">'+q._o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>';}).join('')+'</div>';}
+  if(q.kind==="input"){h+='<input class="ans" id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Scrivi qui…"><div class="uml">'+["ä","ö","ü","ß"].map(function(c){return '<button type="button" data-c="'+c+'">'+c+'</button>';}).join('')+'</div>';}
+  if(q.kind==="build"){h+='<div class="built" id="built"></div><div class="tokens" id="toks"></div>';}
+  h+='<div class="fb" id="fb"></div></div><div class="actions" id="act">'+(q.kind!=="mc"?'<button class="btn ghost" id="skip">Non lo so</button><button class="btn" id="chk">Controlla</button>':'')+'</div>';
+  app.innerHTML=h;bindBack();window.scrollTo(0,0);
+  if(q.kind==="mc"){var os=app.querySelectorAll('.opt');Array.prototype.forEach.call(os,function(b){b.onclick=function(){
+    var right=q._o[+b.getAttribute('data-i')]===q.opts[0];
+    Array.prototype.forEach.call(os,function(x){x.disabled=true;if(q._o[+x.getAttribute('data-i')]===q.opts[0])x.classList.add('ok');});
+    if(!right)b.classList.add('no');done(right,null);};});}
+  if(q.kind==="input"){
+    var inp=$('in');
+    each('[data-c]',function(b){b.onclick=function(){if(inp.disabled)return;var s=inp.selectionStart==null?inp.value.length:inp.selectionStart,e2=inp.selectionEnd==null?s:inp.selectionEnd;inp.value=inp.value.slice(0,s)+b.getAttribute('data-c')+inp.value.slice(e2);inp.focus();try{inp.setSelectionRange(s+1,s+1);}catch(e){}};});
+    var go=function(){if(inp.disabled||!inp.value.trim())return;var r=check(inp.value,q.answers),msg=null,strip=function(x){return norm(x).replace(/^(der|die|das) /,'');};
+      if(r==="no"&&q.bare){if(check(inp.value,[q.bare])!=="no")msg="Parola giusta, ma manca l'articolo!";else if(deUml(strip(inp.value))===deUml(strip(q.answers[0]))&&/^(der|die|das) /.test(norm(inp.value)))msg="Articolo sbagliato!";}
+      if(r==="uml")msg="Giusto! (ricorda: ä, ö, ü, ß)";
+      inp.disabled=true;inp.classList.add(r==="no"?"no":"ok");done(r!=="no",msg);};
+    inp.addEventListener('keydown',function(e){if(e.key==="Enter"){e.preventDefault();go();}});
+    $('chk').onclick=go;
+    $('skip').onclick=function(){if(inp.disabled)return;inp.disabled=true;inp.classList.add('no');done(false,null);};
+  }
+  if(q.kind==="build"){
+    var sel=[],locked=false,built=$('built'),toks=$('toks');
+    var draw=function(){
+      built.innerHTML=sel.length?sel.map(function(ti,k){return '<button type="button" class="tok on" data-k="'+k+'">'+esc(q.tok[ti])+'</button>';}).join('')+'<span class="ph">'+esc(q.end)+'</span>':'<span class="ph">Tocca le parole qui sotto…</span>';
+      toks.innerHTML=q.tok.map(function(w,ti){return '<button type="button" class="tok'+(sel.indexOf(ti)>=0?' used':'')+'" data-t="'+ti+'">'+esc(w)+'</button>';}).join('');};
+    toks.onclick=function(e){var b=e.target.closest('[data-t]');if(!b||locked)return;var ti=+b.getAttribute('data-t');if(sel.indexOf(ti)<0){sel.push(ti);draw();}};
+    built.onclick=function(e){var b=e.target.closest('[data-k]');if(!b||locked)return;sel.splice(+b.getAttribute('data-k'),1);draw();};
+    draw();
+    var fin=function(skip){if(locked)return;locked=true;var s=sel.map(function(ti){return q.tok[ti];}).join(' ');
+      var right=!skip&&q.answers.some(function(a){return norm(a)===norm(s);});built.classList.add(right?'ok':'no');done(right,null);};
+    $('chk').onclick=function(){if(sel.length)fin(false);};
+    $('skip').onclick=function(){fin(true);};
+  }
+}
+function done(right,msg){
+  var q=R.qs[R.i],it=BY[q.id],t=today();
+  upd(q.id,right);S.act[t]=(S.act[t]||0)+1;save();R.tot++;
+  if(right)R.ok++;else{if(!R.errs.some(function(e){return e.id===q.id;}))R.errs.push(q);if(!q.re&&!R.place){var c=mkQ(it);c.re=true;R.qs.push(c);}}
+  if(R.place){var pu=R.pu[it.u]||(R.pu[it.u]=[0,0]);pu[1]++;if(right)pu[0]++;}
+  var s=S.it[q.id],dd=s.d-t;
+  var fb=$('fb');fb.className="fb show "+(right?"ok":"no");
+  fb.innerHTML='<b class="h">'+(msg?esc(msg):right?pick(["Richtig! ✓","Super! ✓","Genau! ✓","Sehr gut! ✓"]):"Non proprio…")+'</b>'+(q.explain||'')+(q.speakAfter?'<br>'+sayBtn(q.speakAfter):'')+
+    '<div class="hint2" style="margin-bottom:0">Padronanza di questo esercizio: <b>'+Math.round(mastery(q.id)*100)+'%</b> · ripasso '+(dd<=1?'domani':'tra '+dd+' giorni')+'</div>';
+  if(q.speakAfter)speak(q.speakAfter);
+  $('act').innerHTML='<button class="btn" id="nx">'+(R.i+1<R.qs.length?"Avanti →":"Vedi risultato")+'</button>';
+  $('nx').onclick=next;
+}
+function next(){R.i++;if(R.i<R.qs.length)render();else summary();}
+function summary(){
+  try{if(canSpeak)window.speechSynthesis.cancel();}catch(e){}
+  var after=pctOf(ALL),d=after-R.before,extra='';
+  if(R.place){var st=-1,rows='';UNITS.forEach(function(u,i){var p=R.pu[i];if(!p)return;if(st<0&&p[0]<p[1])st=i;rows+='<tr><td>'+(i+1)+'. '+esc(u.n)+'</td><td>'+p[0]+' / '+p[1]+'</td></tr>';});
+    if(st<0)st=0;S.start=st;save();
+    extra='<p style="margin:12px 0 4px"><b>Ti conviene partire dall\'unità '+(st+1)+': '+esc(UNITS[st].n)+'.</b></p><p class="hint2">Le sessioni ti daranno esercizi nuovi da lì in avanti. Le unità precedenti restano allenabili quando vuoi.</p><div class="tw" style="text-align:left"><table><tr><th>Unità</th><th>Giuste</th></tr>'+rows+'</table></div>';}
+  app.innerHTML=bar("Risultato")+'<div class="q summary"><div class="big">'+R.ok+'/'+R.tot+'</div>'+
+  '<div style="font-size:1rem;margin-top:4px">Percorso A1 → A2: <b>'+fmt(R.before)+' → '+fmt(after)+'</b> <span style="color:var(--'+(d>=0?'ok':'no')+')">('+(d>=0?'+':'−')+fmt(Math.abs(d)).replace('%','')+')</span></div>'+extra+
+  (R.errs.length?'<div class="errs"><div class="tag">Da rivedere</div>'+R.errs.map(function(q){return '<div><b>'+esc(q.prompt)+'</b><br><span>'+(q.kind==="mc"&&BY[q.id].k==="g"?'→ '+esc(q.opts[0])+'. ':'')+(q.explain||'')+'</span></div>';}).join('')+'</div>':'')+'</div>'+
+  '<div class="actions"><button class="btn" id="hm">Torna al percorso</button></div>';
+  bindBack();$('hm').onclick=home;window.scrollTo(0,0);
+}
+
+/* ================== HOME ================== */
+function pbar(p,cls){return '<div class="mini '+(cls||'')+'"><i style="width:'+p+'%"></i></div>';}
+function home(){
+  try{if(canSpeak)window.speechSynthesis.cancel();}catch(e){}
+  var tot=pctOf(ALL),a1=pctOf(LV[1]),a2=pctOf(LV[2]),c=cnt(ALL),d=daily(),td=S.act[today()]||0,st=streak();
+  var fu=d.g.length?d.g[0].u:-1,nn=d.g.length+d.w.length;
+  var h='<header><div class="flag"></div><h1>Deutsch A1 → A2<small>Il tuo percorso</small></h1></header>'+
+  '<div class="hero"><div class="tag">A che punto sei</div><div class="big">'+fmt(tot)+'</div>'+pbar(tot,'thick')+
+  '<div class="lv"><div><span>Livello A1</span><b>'+fmt(a1)+'</b>'+pbar(a1)+'</div><div><span>Livello A2</span><b>'+fmt(a2)+'</b>'+pbar(a2)+'</div></div>'+
+  '<div class="hint2" style="margin:10px 0 0">Grammatica '+fmt(pctOf(GA))+' · Lessico '+fmt(pctOf(WA))+' · '+c[2]+' di '+ALL.length+' esercizi padroneggiati · '+c[1]+' in corso</div></div>'+
+  '<button class="btn" id="day" style="width:100%;margin-top:10px;padding:16px">Sessione di oggi<small style="display:block;font-weight:400;font-size:.8rem;opacity:.8;margin-top:2px">'+
+    ((d.due.length||nn)?d.due.length+' ripassi · '+nn+' nuovi'+(fu>=0?' · unità '+(fu+1)+': '+esc(UNITS[fu].n):''):'Tutto fatto per oggi')+'</small></button>'+
+  '<div class="hint2" style="text-align:center">'+st+(st===1?' giorno':' giorni')+' di fila · '+td+' risposte oggi'+(d.nd>d.due.length?' · '+(d.nd-d.due.length)+' ripassi in coda':'')+'</div>'+
+  '<button class="urow" id="plc"><span class="num">?</span><span class="nm"><b>Test di posizionamento</b><small>2 domande per unità: scopri da dove partire</small></span></button>';
+  [1,2].forEach(function(lv){
+    h+='<h3>Grammatica A'+lv+'</h3>';
+    UNITS.forEach(function(u,i){if((i<12?1:2)!==lv)return;var p=pctOf(UL[i]);
+      h+='<button class="urow" data-u="'+i+'"><span class="num'+(i===fu?' cur':'')+'">'+(i+1)+'</span><span class="nm"><b>'+esc(u.n)+'</b>'+pbar(p)+'</span><span class="pc">'+fmt(p)+'</span></button>';});
+    h+='<h3>Lessico A'+lv+'</h3>';
+    CORD.forEach(function(cn){if(CL[cn][0].lv!==lv)return;var p=pctOf(CL[cn]);
+      h+='<button class="urow" data-c="'+esc(cn)+'"><span class="num">'+CL[cn].length+'</span><span class="nm"><b>'+esc(cn)+'</b>'+pbar(p)+'</span><span class="pc">'+fmt(p)+'</span></button>';});
+  });
+  h+='<p class="note"><button class="reset" id="dat">Come sono calcolate le percentuali · Backup</button></p>';
+  app.innerHTML=h;
+  $('day').onclick=startDaily;$('plc').onclick=startPlacement;$('dat').onclick=dati;
+  each('[data-u]',function(b){b.onclick=function(){unit(+b.getAttribute('data-u'));};});
+  each('[data-c]',function(b){b.onclick=function(){var cn=b.getAttribute('data-c');begin("Lessico · "+esc(cn),pickP(CL[cn],10).map(mkQ));};});
+  window.scrollTo(0,0);
+}
+function unit(u){
+  var U=UNITS[u],l=UL[u],p=pctOf(l),c=cnt(l);S.rule[u]=1;save();
+  app.innerHTML=bar("Unità "+(u+1))+'<div class="hero"><div class="tag">'+(u<12?'A1':'A2')+' · '+esc(U.n)+'</div><div class="big">'+fmt(p)+'</div>'+pbar(p,'thick')+
+  '<div class="hint2" style="margin:10px 0 0">'+l.length+' esercizi: '+c[0]+' nuovi · '+c[1]+' in corso · '+c[2]+' padroneggiati</div></div>'+
+  '<div class="actions"><button class="btn" id="go">Allena questa unità · 10 esercizi</button></div>'+
+  '<h3>La regola in breve</h3><div class="rule">'+U.r+'</div>'+
+  '<div class="actions">'+(u>0?'<button class="btn ghost" id="pv">← Unità '+u+'</button>':'')+(u<UNITS.length-1?'<button class="btn ghost" id="nu">Unità '+(u+2)+' →</button>':'')+'</div>';
+  bindBack();$('go').onclick=function(){begin("Unità "+(u+1),pickP(l,10).map(mkQ));};
+  if($('pv'))$('pv').onclick=function(){unit(u-1);};if($('nu'))$('nu').onclick=function(){unit(u+1);};
+  window.scrollTo(0,0);
+}
+function dati(){
+  var code="";try{code=JSON.stringify(S);}catch(e){}
+  app.innerHTML=bar("Percentuali e dati")+'<div class="rule"><p><b>Come sono calcolate le percentuali</b></p><p>Il percorso è fatto di '+ALL.length+' esercizi: '+GA.length+' di grammatica in 24 unità e '+WA.length+' parole. Ognuno ha una padronanza:</p>'+
+  '<p>• <b>0%</b> mai visto o sbagliato<br>• <b>67%</b> giusto al primo colpo<br>• <b>100%</b> confermato in un ripasso nei giorni successivi</p><p>Se sbagli la prima volta sali a gradini: 33%, 67%, 100%. Un errore su un esercizio già noto lo riporta a 33%.</p>'+
+  '<p>La percentuale di un\'unità, di un livello o del totale è la media della padronanza dei suoi esercizi. Per arrivare al 100% una parola va anche scritta, non solo riconosciuta.</p>'+
+  '<p>Dopo il 100% i ripassi continuano, sempre più radi (7, 16, 30 giorni).</p></div>'+
+  '<h3>Backup</h3><p class="hint2">I progressi restano solo su questo dispositivo. Per portarli su un altro, copia questo codice e incollalo là sotto «Importa».</p>'+
+  '<textarea class="ans" id="ex" readonly style="min-height:70px;font-size:.72rem;margin-top:0">'+esc(code)+'</textarea><div class="actions"><button class="btn ghost" id="cp">Copia il codice</button></div>'+
+  '<textarea class="ans" id="im" style="min-height:70px;font-size:.72rem" placeholder="Importa: incolla qui un codice…"></textarea><div class="hint2" id="imsg"></div><div class="actions"><button class="btn ghost" id="ib">Importa</button><button class="btn ghost" id="rst">Azzera tutto</button></div>';
+  bindBack();window.scrollTo(0,0);
+  $('cp').onclick=function(){var bt=this,ok=function(){bt.textContent="Copiato ✓";},sel=function(){try{$('ex').focus();$('ex').select();}catch(e){}bt.textContent="Selezionato: ora copia";};
+    try{navigator.clipboard.writeText(code).then(ok,sel);}catch(e){sel();}};
+  $('ib').onclick=function(){try{var o=JSON.parse($('im').value);if(!o||typeof o!=="object"||typeof o.it!=="object")throw 0;
+    S={it:o.it||{},act:o.act||{},rule:o.rule||{},start:o.start||0};save();home();}catch(e){$('imsg').textContent="Codice non valido.";}};
+  var armed=false;$('rst').onclick=function(){if(!armed){armed=true;this.textContent="Tocca ancora per confermare";return;}S={it:{},act:{},rule:{},start:0};save();home();};
+}
+if("serviceWorker" in navigator&&window.isSecureContext){try{navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}}
+try{home();}catch(err){app.innerHTML='<p>Errore di avvio: '+esc(err&&err.message)+'</p>';}
+})();
+</script>
+</body>
+</html>
